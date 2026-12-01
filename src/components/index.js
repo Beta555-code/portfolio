@@ -1,23 +1,27 @@
-import About from "./About";
-import Achievement from "./Achievement";
-import { ComputersCanvas, EarthCanvas, StarsCanvas } from "./canvas";
-import Contact from "./Contact";
+import { StarsCanvas } from "./canvas";
 import Hero from "./Hero";
-import CanvasLoader from "./Loader";
 import Navbar from "./Navbar";
-import Preloader from "./preloader";
+import About from "./About";
 import Works from "./Works";
+import Experience from "./Experience";
+import Education from "./Education";
+import Leadership from "./Leadership";
+import Achievement from "./Achievement";
+import Contact from "./Contact";
+import Footer from "./Footer";
+import Preloader from "./preloader";
 
 export {
-  About,
-  Achievement,
-  CanvasLoader,
-  ComputersCanvas,
-  Contact,
-  EarthCanvas,
   Hero,
   Navbar,
-  Preloader,
-  StarsCanvas,
+  About,
   Works,
+  Experience,
+  Education,
+  Leadership,
+  Achievement,
+  Contact,
+  Footer,
+  StarsCanvas,
+  Preloader,
 };

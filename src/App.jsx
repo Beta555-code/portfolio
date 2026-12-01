@@ -1,20 +1,44 @@
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import {
   About,
   Achievement,
   Contact,
+  Education,
+  Experience,
+  Footer,
   Hero,
+  Leadership,
   Navbar,
   Preloader,
   StarsCanvas,
   Works,
 } from "./components";
-import EasterEggs from "./components/EasterEggs";
+import CadProjects from "./components/CadProjects";
 import ElasticCursor from "./components/ElasticCursor";
 import SkillKeyboard from "./components/SkillKeyboard";
 import ReactBitsAudioProvider from "./reactbits/context/ReactBitsAudioProvider";
 import ReactBitsCursorProvider from "./reactbits/context/ReactBitsCursorProvider";
+
+const HomePage = () => (
+  <div
+    className="relative z-0 min-h-screen"
+    style={{ backgroundColor: "#070b14" }}
+  >
+    <Navbar />
+    <Hero />
+    <StarsCanvas />
+    <About />
+    <SkillKeyboard />
+    <Works />
+    <Experience />
+    <Education />
+    <Leadership />
+    <Achievement />
+    <Contact />
+    <Footer />
+  </div>
+);
 
 const App = () => {
   return (
@@ -22,25 +46,11 @@ const App = () => {
       <ReactBitsAudioProvider>
         <Preloader>
           <BrowserRouter>
-            <div
-              className="relative z-0"
-              style={{ backgroundColor: "hsl(222.2 84% 4.9%)" }}
-            >
-              <ElasticCursor />
-              <EasterEggs />
-              <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-                <Navbar />
-                <Hero />
-              </div>
-              <StarsCanvas />
-              <About />
-              <Works />
-              <Achievement />
-              <SkillKeyboard />
-              <div className="relative z-0">
-                <Contact />
-              </div>
-            </div>
+            <ElasticCursor />
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/cad-projects" element={<CadProjects />} />
+            </Routes>
           </BrowserRouter>
         </Preloader>
       </ReactBitsAudioProvider>

@@ -1,41 +1,30 @@
-# Adarsh Jha 3D Portfolio
+# Satvik Gupta — Mechanical Engineering Portfolio
 
-An interactive portfolio for Adarsh Jha, a Computer Science undergraduate interested in software engineering, cloud, data/AI and cybersecurity.
+Personal engineering portfolio for **Satvik Gupta**, Final-Year Mechanical Engineering student at **Symbiosis Institute of Technology, Pune**.
 
-The site preserves a React + Vite, Three.js, React Three Fiber, Drei, Spline, GSAP and Framer Motion experience with responsive navigation, 3D scenes, particles, an interactive skill keyboard and project exploration.
+## Focus Areas
 
-## Run locally
+- **CAD & Mechanical Design:** AutoCAD, Fusion 360, Solid Edge
+- **Analysis & Simulation:** ANSYS, Microsoft Excel
+- **Additive Manufacturing & Prototyping:** Design for Additive Manufacturing (DfAM), 3D printing, sheet-metal assemblies
+- **Thermal, Energy & IAQ Systems:** Campus Indoor Air Quality (IAQ) monitoring, Li-ion cell life-cycle testing, solar thermal design, fluid mechanics
+
+## Running Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Build for production with:
+## Production Build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Sections
+## Contact
 
-- About
-- Skills with an interactive Spline keyboard
-- Projects with source links and verified live demos where available
-- Achievements and certifications
-- Contact form ready for personal EmailJS configuration
-
-## Attribution
-
-This portfolio is based on a customized open-source MIT-licensed foundation. The personal content, project information and links presented here are Adarsh Jha's own. The original 3D assets and libraries remain subject to their respective licenses.
-
-## Links
-
-- Portfolio: http://adarshjha.com.np/
-- GitHub: https://github.com/AdarshCodes1221
-- LinkedIn: https://www.linkedin.com/in/adarsh-jha-46a0041bb/
-
-## Notes
-
-No resume file or personal EmailJS credentials are included in this repository. Configure those separately before enabling the corresponding workflows.
+- **Email:** satvikgupta679@gmail.com
+- **LinkedIn:** https://linkedin.com/in/satvik-gupta-515aa3299
+- **Location:** Pune, Maharashtra, India

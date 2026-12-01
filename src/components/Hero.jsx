@@ -1,213 +1,242 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-
+import {
+  pcbEnclosure,
+  sheetMetalBracket,
+  windTunnelSectional,
+} from "../assets";
+import { profile } from "../constants";
 import useParallax from "../reactbits/hooks/useParallax";
 import { styles } from "../styles";
 import useMediaQuery from "../utils/useMediaQuery";
-import { ComputersCanvas } from "./canvas";
+
+const HERO_CAD_SHOWCASE = [
+  {
+    label: "PCB Enclosure (DfAM)",
+    subtitle: "3D-Printed CAD Model",
+    image: pcbEnclosure,
+  },
+  {
+    label: "Wind Tunnel Section",
+    subtitle: "Fluid Systems Assembly",
+    image: windTunnelSectional,
+  },
+  {
+    label: "Sheet-Metal Bracket",
+    subtitle: "Flanged & Ribbed Part",
+    image: sheetMetalBracket,
+  },
+];
 
 const Hero = () => {
-  const cvPath = "/cv/Adarsh-Jha-CV.pdf";
-  const [typedText, setTypedText] = useState("");
-  const typedItems = ["Software Engineering", "Cloud", "Data/AI", "Cybersecurity"];
-  const [itemIndex, setItemIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [isTyping, setIsTyping] = useState(true);
-  const [cvAvailable, setCvAvailable] = useState(false);
+  const [activeCad, setActiveCad] = useState(0);
+  const [cvAvailable, setCvAvailable] = useState(true);
   const [showDownloadEffect, setShowDownloadEffect] = useState(false);
 
   const isMobile = useMediaQuery("(max-width: 768px)");
   const { style: parallaxStyle } = useParallax({
-    strength: 0.03,
-    maxOffset: 15,
+    strength: 0.02,
+    maxOffset: 10,
     enabled: !isMobile,
   });
 
   useEffect(() => {
     let mounted = true;
-
-    fetch(cvPath, { method: "HEAD" })
-      .then((response) => {
-        if (mounted) setCvAvailable(response.ok);
+    fetch(profile.resumePath, { method: "HEAD" })
+      .then((res) => {
+        if (mounted) setCvAvailable(res.ok);
       })
       .catch(() => {
         if (mounted) setCvAvailable(false);
       });
-
     return () => {
       mounted = false;
     };
   }, []);
 
   useEffect(() => {
-    const typeItem = () => {
-      if (charIndex < typedItems[itemIndex].length) {
-        setTypedText((prevText) => prevText + typedItems[itemIndex][charIndex]);
-        setCharIndex(charIndex + 1);
-      } else {
-        setIsTyping(false);
-        setTimeout(() => {
-          setIsTyping(true);
-          setItemIndex((itemIndex + 1) % typedItems.length);
-          setCharIndex(0);
-          setTypedText("");
-        }, 1000); // Delay before typing the next item
-      }
-    };
+    const timer = window.setInterval(() => {
+      setActiveCad((prev) => (prev + 1) % HERO_CAD_SHOWCASE.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, []);
 
-    const typingInterval = setInterval(typeItem, 100); // Typing speed
-
-    return () => clearInterval(typingInterval);
-  }, [charIndex, itemIndex]);
-
-  const handleCvDownload = () => {
+  const handleResumeDownload = () => {
     setShowDownloadEffect(true);
-    window.setTimeout(() => setShowDownloadEffect(false), 950);
+    window.setTimeout(() => setShowDownloadEffect(false), 900);
   };
 
+  const currentCad = HERO_CAD_SHOWCASE[activeCad];
+
   return (
-    <section className={`relative w-full h-screen mx-auto`} id="hero">
+    <section
+      id="hero"
+      className="relative w-full min-h-screen flex items-center pt-24 pb-16 overflow-hidden"
+    >
+      {/* CAD Blueprint Grid Background */}
       <div
-        className={`hero-copy absolute inset-x-0 top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-25"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(34,211,238,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(34,211,238,0.08) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full bg-cyan-500/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 h-[340px] w-[340px] rounded-full bg-emerald-500/10 blur-3xl"
+      />
+
+      <div
+        className={`relative z-10 max-w-7xl mx-auto w-full ${styles.paddingX} grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center`}
       >
-        <div className="flex flex-col justify-center items-center mt-5">
-          <div className="w-5 h-5 rounded-full bg-[#915EFF]" />
-          <div className="w-1 sm:h-80 h-40 violet-gradient" />
+        {/* Left: Engineering Identity & CTAs */}
+        <div className="lg:col-span-7 flex flex-row items-start gap-5" style={parallaxStyle}>
+          <div className="hidden sm:flex flex-col justify-center items-center mt-2">
+            <div className="w-4 h-4 rounded-full bg-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.8)]" />
+            <div className="w-[2px] sm:h-72 h-40 bg-gradient-to-b from-cyan-400 via-emerald-400/60 to-transparent" />
+          </div>
+
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1 text-xs font-medium uppercase tracking-[0.18em] text-cyan-200 mb-4">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              Pune, Maharashtra · SIT Pune
+            </div>
+
+            <h1 className="font-black text-white text-[42px] xs:text-[52px] sm:text-[64px] lg:text-[72px] leading-[1.05] tracking-tight">
+              SATVIK GUPTA
+            </h1>
+
+            <p className="mt-3 text-xl sm:text-2xl font-semibold text-cyan-300">
+              {profile.title}
+            </p>
+
+            <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-300">
+              &ldquo;{profile.tagline}&rdquo;
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-2.5 text-xs text-slate-300">
+              {["AutoCAD", "Fusion 360", "Solid Edge", "ANSYS", "3D Printing / DfAM"].map(
+                (tool) => (
+                  <span
+                    key={tool}
+                    className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-cyan-100"
+                  >
+                    {tool}
+                  </span>
+                )
+              )}
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4 relative">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 transition-all"
+              >
+                View My Projects
+                <span aria-hidden="true">→</span>
+              </a>
+
+              {cvAvailable ? (
+                <a
+                  href={profile.resumePath}
+                  download="Satvik-Gupta-Resume.pdf"
+                  onClick={handleResumeDownload}
+                  aria-label="Download Satvik Gupta Resume PDF"
+                  className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/35 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white hover:border-cyan-300 hover:bg-cyan-400/10 transition-all"
+                >
+                  Download Resume
+                  {showDownloadEffect && (
+                    <span className="text-xs text-emerald-300 font-mono">
+                      ✓
+                    </span>
+                  )}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-white/40 cursor-not-allowed"
+                >
+                  Resume Unavailable
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
-        <div style={parallaxStyle}>
-          <h1 className={`${styles.heroHeadText} text-white`}>
-            ADARSH JHA
-          </h1>
-          <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            Computer Science Undergraduate
-            <br />
-            <span
-              className="typed"
-              aria-hidden="true"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to bottom, rgba(245, 202, 153, 0.5), rgba(245, 202, 153, 0.5))",
-                backgroundRepeat: "no-repeat",
-                backgroundSize: "100% 8px",
-                backgroundPosition: "0 100%",
-                color: "#915EFF",
-                display: "inline-block",
-                fontWeight: "bold",
-              }}
-            >
-              {typedText}
-            </span>
-            <span className="typed-cursor" aria-hidden="true">
-              |
-            </span>
-            <br />
-            <b>Building practical software across cloud, data and security.</b>
-          </p>
-        </div>
+        {/* Right: CAD Showcase Panel */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="lg:col-span-5"
+        >
+          <div className="relative rounded-2xl border border-cyan-400/25 bg-[#0b1322]/90 p-4 shadow-2xl backdrop-blur-md">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
+              <div>
+                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-300">
+                  CAD Viewport
+                </p>
+                <p className="text-sm font-semibold text-white">
+                  {currentCad.label}
+                </p>
+              </div>
+              <span className="rounded bg-emerald-400/15 border border-emerald-400/30 px-2.5 py-1 text-[10px] font-mono text-emerald-300">
+                {currentCad.subtitle}
+              </span>
+            </div>
+
+            <div className="relative h-[260px] sm:h-[310px] w-full rounded-xl bg-[#070b14] border border-white/5 overflow-hidden flex items-center justify-center">
+              <img
+                src={currentCad.image}
+                alt={currentCad.label}
+                className="w-full h-full object-contain p-3 transition-all duration-500"
+              />
+            </div>
+
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {HERO_CAD_SHOWCASE.map((item, idx) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => setActiveCad(idx)}
+                  className={`rounded-lg border px-2.5 py-2 text-left transition-all ${
+                    activeCad === idx
+                      ? "border-cyan-400/60 bg-cyan-400/10 text-white"
+                      : "border-white/10 bg-white/[0.02] text-slate-400 hover:text-white"
+                  }`}
+                >
+                  <p className="text-[10px] font-mono text-cyan-300">
+                    0{idx + 1}
+                  </p>
+                  <p className="text-[11px] font-medium line-clamp-1">
+                    {item.label}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
 
-      <ComputersCanvas />
-
-      <div className="hero-actions absolute left-6 bottom-28 z-10 max-w-[calc(100%-3rem)]">
-        <style>{`
-          .cv-download-effect {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            width: 5rem;
-            height: 5rem;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-          }
-          .cv-download-effect__document {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            width: 1.25rem;
-            height: 1.5rem;
-            border: 1px solid rgba(210, 231, 255, 0.9);
-            border-radius: 2px;
-            background: rgba(83, 119, 157, 0.65);
-            box-shadow: 0 0 10px rgba(142, 197, 255, 0.3);
-            transform: translate(-50%, -50%);
-            animation: cv-document-lift 950ms ease-out forwards;
-          }
-          .cv-download-effect__heart {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            width: 0.7rem;
-            height: 0.7rem;
-            border: 1px solid rgba(142, 197, 255, 0.8);
-            transform: translate(-50%, -50%) rotate(45deg) scale(0);
-            opacity: 0;
-            animation: cv-heart-burst 950ms 160ms ease-out forwards;
-          }
-          .cv-download-effect__heart::before,
-          .cv-download-effect__heart::after {
-            content: "";
-            position: absolute;
-            width: 0.7rem;
-            height: 0.7rem;
-            border: 1px solid rgba(142, 197, 255, 0.8);
-            border-radius: 50%;
-          }
-          .cv-download-effect__heart::before { left: -1px; top: -0.4rem; }
-          .cv-download-effect__heart::after { left: -0.4rem; top: -1px; }
-          @keyframes cv-document-lift {
-            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-            55% { opacity: 1; transform: translate(-50%, -85%) scale(0.8); }
-            100% { opacity: 0; transform: translate(-50%, -105%) scale(0.35); }
-          }
-          @keyframes cv-heart-burst {
-            0% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(0); }
-            35% { opacity: 0.9; transform: translate(-50%, -50%) rotate(45deg) scale(1); }
-            100% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(2.7); }
-          }
-        `}</style>
-        {cvAvailable ? (
-          <a
-            href={cvPath}
-            download="Adarsh-Jha-CV.pdf"
-            aria-label="Download Adarsh Jha CV"
-            onClick={handleCvDownload}
-            className="rounded-lg border border-white/10 bg-white/[0.04] px-5 py-3 font-semibold text-white shadow-lg"
-          >
-            Download CV
-          </a>
-        ) : (
-          <button
-            type="button"
-            disabled
-            title="CV file is not available in this repository yet"
-            aria-label="Download Adarsh Jha CV unavailable"
-            className="rounded-lg border border-white/10 bg-white/[0.04] px-5 py-3 font-semibold text-white/45 shadow-lg cursor-not-allowed"
-          >
-            Download CV
-          </button>
-        )}
-        {showDownloadEffect && (
-          <span className="cv-download-effect" aria-hidden="true">
-            <span className="cv-download-effect__document" />
-            <span className="cv-download-effect__heart" />
-          </span>
-        )}
-      </div>
-
-      <div className="hero-scroll absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center">
-        <a href="#about">
-          <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
+      {/* Scroll Indicator */}
+      <div className="hidden sm:flex absolute bottom-6 w-full justify-center items-center pointer-events-none">
+        <a
+          href="#about"
+          aria-label="Scroll to About section"
+          className="pointer-events-auto"
+        >
+          <div className="w-[30px] h-[52px] rounded-3xl border-2 border-cyan-400/40 flex justify-center items-start p-2">
             <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className="w-3 h-3 rounded-full bg-secondary mb-1"
+              animate={{ y: [0, 18, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, repeatType: "loop" }}
+              className="w-2.5 h-2.5 rounded-full bg-cyan-400"
             />
           </div>
         </a>

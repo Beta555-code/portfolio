@@ -1,13 +1,12 @@
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import React, { useRef, useState } from "react";
-
+import { profile } from "../constants";
 import { SectionWrapper } from "../hoc";
 import useMagnetic from "../reactbits/hooks/useMagnetic";
 import useSoundCue from "../reactbits/hooks/useSoundCue";
 import { styles } from "../styles";
 import { slideIn } from "../utils/motion";
-import { EarthCanvas } from "./canvas";
 import Toast from "./ui/toast";
 
 const Contact = () => {
@@ -19,6 +18,7 @@ const Contact = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [toast, setToast] = useState({
     open: false,
     message: "",
@@ -27,22 +27,24 @@ const Contact = () => {
   const { play } = useSoundCue("notification");
   const { ref: submitButtonRef, style: magneticStyle } = useMagnetic({
     radius: 90,
-    strength: 0.35,
+    strength: 0.3,
   });
 
   const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
 
-    setForm({
-      ...form,
-      [name]: value,
-    });
+  const handleCopyEmail = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(profile.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (loading) return;
 
     const name = form.name.trim();
@@ -54,27 +56,33 @@ const Contact = () => {
       play("notification");
       setToast({
         open: true,
-        message: !isValidEmail && email
-          ? "Please enter a valid email address."
-          : "Please fill in all fields before submitting.",
+        message:
+          !isValidEmail && email
+            ? "Please enter a valid email address."
+            : "Please fill in all fields before submitting.",
         type: "error",
       });
       return;
     }
-    setLoading(true);
 
+    setLoading(true);
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
     if (!serviceId || !templateId || !publicKey) {
+      // Fallback: open pre-filled email client so the contact form is always functional
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\n${message}`
+      );
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
       setLoading(false);
-      play("error");
-      console.error("EmailJS configuration is incomplete.");
+      setForm({ name: "", email: "", message: "" });
       setToast({
         open: true,
-        message: "Contact form is temporarily unavailable. Please use email directly.",
-        type: "error",
+        message: `Opening your email client to send directly to ${profile.email}.`,
+        type: "success",
       });
       return;
     }
@@ -97,7 +105,7 @@ const Contact = () => {
       play("error");
       setToast({
         open: true,
-        message: "Unable to send your message right now. Please try again or contact me directly.",
+        message: `Unable to send right now. Please email ${profile.email} directly.`,
         type: "error",
       });
     } finally {
@@ -114,33 +122,33 @@ const Contact = () => {
           onClose={() => setToast({ ...toast, open: false })}
         />
       )}
-      <div className="w-full min-h-screen">
-        <h2 className="text-white text-center font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] px-4">
-          Let's Work Together
-        </h2>
-        <div className="xl:mt-12 flex xl:flex-row flex-col-reverse gap-6 lg:gap-10 overflow-hidden text-white px-4 sm:px-6 lg:px-8">
+
+      <div>
+        <p className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-300">
+          Get In Touch
+        </p>
+        <h2 className={styles.sectionHeadText}>Contact.</h2>
+
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Contact Form */}
           <motion.div
-            variants={slideIn("left", "tween", 0.2, 1)}
-            className="flex-[0.75] w-full xl:w-[40rem] bg-[#111522] p-4 sm:p-6 lg:p-8 rounded-2xl"
+            variants={slideIn("left", "tween", 0.15, 0.7)}
+            className="lg:col-span-7 bg-[#0b1322] border border-white/10 p-6 sm:p-8 rounded-2xl"
           >
-            <p className={`text-[#8ec5ff] ${styles.sectionSubText}`}>
-              Get in touch
+            <h3 className="text-xl font-bold text-white">Send a Message</h3>
+            <p className="mt-1 text-sm text-slate-400">
+              Open to Mechanical Engineering, CAD/Design, and Analysis internship
+              opportunities.
             </p>
-            <h3
-              className={`${styles.sectionHeadText} text-[28px] sm:text-[32px] lg:text-[36px]`}
-            >
-              Contact.
-            </h3>
 
             <form
               ref={formRef}
               onSubmit={handleSubmit}
-              className="mt-6 flex flex-col gap-6 sm:gap-8"
-              id="contact"
+              className="mt-6 flex flex-col gap-5"
             >
               <label className="flex flex-col">
-                <span className="font-medium text-[#8ec5ff] mb-2 sm:mb-4 text-sm sm:text-base">
-                  Full name
+                <span className="font-medium text-cyan-200 mb-2 text-sm">
+                  Full Name
                 </span>
                 <input
                   type="text"
@@ -148,11 +156,12 @@ const Contact = () => {
                   value={form.name}
                   onChange={handleChange}
                   placeholder="Your Name"
-                  className="bg-[#07080d] py-3 sm:py-4 px-4 sm:px-6 placeholder:text-[#fafafa8a] rounded-lg outline-none border-none font-medium text-sm sm:text-base w-full"
+                  className="bg-[#070b14] border border-white/10 focus:border-cyan-400/60 py-3 px-4 placeholder:text-slate-500 text-white rounded-lg outline-none text-sm transition-colors"
                 />
               </label>
+
               <label className="flex flex-col">
-                <span className="font-medium text-[#8ec5ff] mb-2 sm:mb-4 text-sm sm:text-base">
+                <span className="font-medium text-cyan-200 mb-2 text-sm">
                   Email Address
                 </span>
                 <input
@@ -161,20 +170,21 @@ const Contact = () => {
                   value={form.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
-                  className="bg-[#07080d] py-3 sm:py-4 px-4 sm:px-6 placeholder:text-[#fafafa8a] rounded-lg outline-none border-none font-medium text-sm sm:text-base w-full"
+                  className="bg-[#070b14] border border-white/10 focus:border-cyan-400/60 py-3 px-4 placeholder:text-slate-500 text-white rounded-lg outline-none text-sm transition-colors"
                 />
               </label>
+
               <label className="flex flex-col">
-                <span className="font-medium text-[#8ec5ff] mb-2 sm:mb-4 text-sm sm:text-base">
-                  Your Message
+                <span className="font-medium text-cyan-200 mb-2 text-sm">
+                  Message
                 </span>
                 <textarea
                   rows={5}
                   name="message"
                   value={form.message}
                   onChange={handleChange}
-                  placeholder="Tell me about your project,"
-                  className="bg-[#07080d] py-3 sm:py-4 px-4 sm:px-6 placeholder:text-[#fafafa8a] rounded-lg outline-none border-none font-medium text-sm sm:text-base w-full resize-none"
+                  placeholder="Share internship details, project discussion, or inquiry..."
+                  className="bg-[#070b14] border border-white/10 focus:border-cyan-400/60 py-3 px-4 placeholder:text-slate-500 text-white rounded-lg outline-none text-sm resize-none transition-colors"
                 />
               </label>
 
@@ -183,18 +193,111 @@ const Contact = () => {
                 type="submit"
                 disabled={loading}
                 style={magneticStyle}
-                className="bg-[#07080d] py-3 px-6 sm:px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary text-sm sm:text-base hover:bg-[#0a0b12] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-fit rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-7 py-3 text-sm font-bold text-slate-950 shadow-lg hover:brightness-110 transition-all disabled:opacity-60"
               >
-                {loading ? "Sending..." : "Send"}
+                {loading ? "Sending..." : "Send Message"}
               </button>
             </form>
           </motion.div>
 
+          {/* Direct Contact Details */}
           <motion.div
-            variants={slideIn("right", "tween", 0.2, 1)}
-            className="xl:flex-1 my-auto h-[300px] sm:h-[350px] md:h-[450px] lg:h-[550px] w-full"
+            variants={slideIn("right", "tween", 0.15, 0.7)}
+            className="lg:col-span-5 space-y-4"
           >
-            <EarthCanvas />
+            <div className="rounded-2xl border border-cyan-400/20 bg-[#0b1322] p-6 space-y-5">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-cyan-300">
+                  Direct Contact
+                </p>
+                <h3 className="mt-1 text-xl font-bold text-white">
+                  {profile.name}
+                </h3>
+                <p className="text-sm text-slate-400">{profile.title}</p>
+              </div>
+
+              <div className="space-y-3 pt-2 border-t border-white/10">
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                    Email
+                  </p>
+                  <div className="mt-1 flex items-center justify-between gap-2">
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="text-sm font-medium text-cyan-200 hover:text-cyan-100 break-all"
+                    >
+                      {profile.email}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="shrink-0 rounded border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 hover:text-white"
+                    >
+                      {copiedEmail ? "Copied" : "Copy"}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                    Phone
+                  </p>
+                  <a
+                    href={profile.phoneHref}
+                    className="mt-1 inline-block text-sm font-medium text-cyan-200 hover:text-cyan-100"
+                  >
+                    {profile.phone}
+                  </a>
+                </div>
+
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                    LinkedIn
+                  </p>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-block text-sm font-medium text-cyan-200 hover:text-cyan-100 break-all"
+                  >
+                    linkedin.com/in/satvik-gupta-515aa3299 ↗
+                  </a>
+                </div>
+
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                    GitHub
+                  </p>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-block text-sm font-medium text-cyan-200 hover:text-cyan-100 break-all"
+                  >
+                    github.com/Beta555-code ↗
+                  </a>
+                </div>
+
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                    Location
+                  </p>
+                  <p className="mt-1 text-sm text-slate-200">
+                    {profile.location}
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-white/10">
+                <a
+                  href={profile.resumePath}
+                  download="Satvik-Gupta-Resume.pdf"
+                  className="inline-flex w-full items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-4 py-3 text-sm font-semibold text-cyan-200 hover:bg-cyan-400 hover:text-slate-950 transition-colors"
+                >
+                  Download Resume (PDF)
+                </a>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

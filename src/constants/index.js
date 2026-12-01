@@ -1,423 +1,599 @@
 import {
+  ballBearing,
+  cellKeepingBox,
   code,
   concepts,
+  cotterJoint,
   designs,
+  helicalGears,
   ideas,
-  parallelAI01,
-  parallelAI02,
-  githubRepoInspector01,
-  githubRepoInspector02,
-  githubRepoInspector03,
-  financialFraudDetection01,
-  financialFraudDetection02,
-  financialFraudDetection03,
-  gharApanaSa01,
-  ecommerceDataAnalytics01,
-  qceraNepalSite01,
-  qceraNepalSite02,
-  qceraNepalSite03,
-  payrollManagementSystem01,
-  payrollManagementSystem02,
-  payrollManagementSystem03,
-  payrollManagementSystem04,
-  payrollManagementSystem05,
-  payrollManagementSystem06,
+  knuckleJoint,
+  lgCombined,
+  pcbEnclosure,
+  psuCasing,
+  samsung25RCombined,
+  samsung30QCombined,
+  sheetMetalBracket,
+  sonyMurataCombined,
+  spurGears,
+  windTunnelAssembly,
+  windTunnelSectional,
 } from "../assets";
 
-const achievements = [
-  {
-    title: ["Hadoop"],
-    issuer: "TestDome",
-    company_name: "TestDome",
-    date: "Aug 2026",
-    credentialUrl: "https://www.testdome.com/certificates/479c117e02d142ad915be67c158153b3",
-    category: "Data",
-    skills: ["Hadoop", "Distributed data"],
-  },
-  {
-    title: ["Dynamic Programming Camp Completion Certificate"],
-    issuer: "AlgoUniversity",
-    company_name: "AlgoUniversity",
-    date: "Oct 2025",
-    credentialUrl: "https://d3uam8jk4sa4y4.cloudfront.net/static/certificates/Dynamic_Programming_camp/adarsh-jha.png",
-    category: "Programming",
-    skills: ["Dynamic programming", "Algorithms"],
-  },
-  {
-    title: ["Nutanix Certified Associate 6"],
-    issuer: "Nutanix",
-    company_name: "Nutanix",
-    date: "Mar 2026",
-    credentialUrl: "https://www.credly.com/badges/d0440fe6-148f-4d3e-84a5-f86ac59f9ee0/public_url",
-    category: "Cloud",
-    skills: ["Cloud infrastructure", "Nutanix"],
-  },
-  {
-    title: ["Cloud Computing Fundamentals"],
-    issuer: "IBM",
-    company_name: "IBM",
-    date: "Feb 2026",
-    credentialUrl: "https://www.credly.com/badges/d8d98e6e-3840-43e1-928d-2433df71c2cd",
-    category: "Cloud",
-    skills: ["Cloud computing", "Infrastructure"],
-  },
-  {
-    title: ["CS205: Building with Artificial Intelligence"],
-    issuer: "Saylor University",
-    company_name: "Saylor University",
-    date: "Jan 2026",
-    credentialId: "4231686685AJ",
-    credentialUrl: "https://learn.saylor.org/admin/tool/certificate/index.php?code=4231686685AJ",
-    category: "AI/Data",
-    skills: ["Artificial intelligence", "AI applications"],
-  },
-  {
-    title: ["Generative AI for Data Analytics"],
-    issuer: "Udemy",
-    company_name: "Udemy",
-    date: "Jan 2026",
-    credentialUrl: "https://springboard.udemy.com/certificate/UC-44256fb1-c59d-43f8-a75a-1dcd12a3b9df/",
-    category: "AI/Data",
-    skills: ["Generative AI", "Data analytics"],
-  },
-  {
-    title: ["Introduction to AI Concepts"],
-    issuer: "Microsoft",
-    company_name: "Microsoft",
-    credentialUrl: "https://learn.microsoft.com/api/achievements/share/en-us/AdarshJha-3159/NMECMHXF",
-    category: "AI/Data",
-    skills: ["Artificial intelligence", "AI concepts"],
-  },
-  {
-    title: ["AWS Academy Graduate – AWS Academy Cloud Foundations"],
-    issuer: "Amazon Web Services (AWS)",
-    company_name: "Amazon Web Services (AWS)",
-    date: "Sep 2025",
-    credentialUrl: "https://www.credly.com/badges/67b662cd-28a6-4303-96ae-fdb4215618d3/linked_in_profile",
-    category: "Cloud",
-    skills: ["AWS", "Cloud foundations"],
-  },
-  {
-    title: ["CCNA: Introduction to Networks"],
-    issuer: "Cisco",
-    company_name: "Cisco",
-    date: "Aug 2025",
-    credentialUrl: "https://www.credly.com/badges/2c37b036-aa69-408f-8291-ccabb3d4c287/linked_in_profile",
-    category: "Networking",
-    skills: ["Networking", "Cisco"],
-  },
-  {
-    title: ["Deloitte Australia – Data Analytics Job Simulation"],
-    issuer: "Forage",
-    company_name: "Forage",
-    date: "Aug 2025",
-    credentialId: "TTpzqWJKsKmsn4JYi",
-    credentialUrl: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqm6zZTseP_2uPksEZnFkWERrnau_1754582700853_completion_certificate.pdf",
-    category: "AI/Data",
-    skills: ["Data analytics", "Deloitte simulation"],
-  },
-  {
-    title: ["MATLAB Onramp"],
-    issuer: "MathWorks",
-    company_name: "MathWorks",
-    date: "Jul 2025",
-    credentialUrl: "https://matlabacademy.mathworks.com/progress/share/certificate.html?id=b965a4cb-3193-40a4-ba01-67a7763ee976",
-    category: "Programming",
-    skills: ["MATLAB", "Programming"],
-  },
-  {
-    title: ["Operating System Course: Learn Fundamentals of Operating System"],
-    issuer: "Scaler",
-    company_name: "Scaler",
-    date: "Mar 2025",
-    credentialUrl: "https://moonshot.scaler.com/s/sl/qd-vdWd36h",
-    category: "Programming",
-    skills: ["Operating systems", "Computer science"],
-  },
-  {
-    title: ["Cybersecurity and Ethical Hacking"],
-    issuer: "LetsUpgrade",
-    company_name: "LetsUpgrade",
-    credentialUrl: "https://verify.letsupgrade.in/certificate/LUECESHOCT1241400",
-    category: "Cybersecurity",
-    skills: ["Cybersecurity", "Ethical hacking"],
-  },
-  {
-    title: ["Frontend Developer (Role)"],
-    issuer: "HackerRank",
-    company_name: "HackerRank",
-    date: "Sep 2024",
-    credentialUrl: "https://www.hackerrank.com/certificates/56a6a1e3ccb3",
-    category: "Development",
-    skills: ["Frontend development", "Web development"],
-  },
-  {
-    title: ["React Basic"],
-    issuer: "HackerRank",
-    company_name: "HackerRank",
-    date: "Sep 2024",
-    credentialUrl: "https://www.hackerrank.com/certificates/13ce97512c4c",
-    category: "Development",
-    skills: ["React", "Frontend development"],
-  },
-  {
-    title: ["Node Basic"],
-    issuer: "HackerRank",
-    company_name: "HackerRank",
-    date: "Sep 2024",
-    credentialUrl: "https://www.hackerrank.com/certificates/a20259394fa2",
-    category: "Development",
-    skills: ["Node.js", "Backend development"],
-  },
-  {
-    title: ["Python Course for Beginners With Certification: Mastering the Essentials"],
-    issuer: "Scaler",
-    company_name: "Scaler",
-    date: "Aug 2024",
-    credentialUrl: "https://moonshot.scaler.com/s/li/v7C_8LE2WX",
-    category: "Programming",
-    skills: ["Python", "Programming fundamentals"],
-  },
-  {
-    title: ["Introduction to Cybersecurity"],
-    issuer: "Cisco",
-    company_name: "Cisco",
-    date: "Mar 2024",
-    credentialUrl: "https://www.credly.com/badges/86ffe601-bfa7-4ac6-91c7-a6edcceabd07/linked_in_profile",
-    category: "Cybersecurity",
-    skills: ["Cybersecurity", "Security fundamentals"],
-  },
-  {
-    title: ["Getting Started with Azure DevOps Boards"],
-    issuer: "Coursera Project Network",
-    company_name: "Coursera Project Network",
-    date: "Feb 2024",
-    credentialId: "WQ2B84E2RYXZ",
-    credentialUrl: "https://www.coursera.org/account/accomplishments/records/WQ2B84E2RYXZ",
-    category: "Development",
-    skills: ["Azure DevOps", "Project tools"],
-  },
-  {
-    title: ["Tools of the Trade: Linux and SQL"],
-    issuer: "Google",
-    company_name: "Google",
-    date: "Jan 2024",
-    credentialId: "HDJBZDF76DKR",
-    credentialUrl: "https://www.coursera.org/account/accomplishments/records/HDJBZDF76DKR",
-    category: "Programming",
-    skills: ["Linux", "SQL"],
-  },
-  {
-    title: ["Programming for Everybody (Getting Started with Python)"],
-    issuer: "Coursera",
-    company_name: "Coursera",
-    date: "Oct 2023",
-    credentialId: "4SA5K27BXW2H",
-    credentialUrl: "https://www.coursera.org/account/accomplishments/certificate/4SA5K27BXW2H",
-    category: "Programming",
-    skills: ["Python", "Programming fundamentals"],
-  },
-  {
-    title: ["AWS S3 Basics"],
-    issuer: "Coursera",
-    company_name: "Coursera",
-    date: "Sep 2023",
-    credentialId: "3SFA7PRNHHG6",
-    credentialUrl: "https://www.coursera.org/account/accomplishments/certificate/3SFA7PRNHHG6",
-    category: "Cloud",
-    skills: ["AWS S3", "Cloud storage"],
-  },
-  {
-    title: ["Introduction to Generative AI"],
-    issuer: "Coursera",
-    company_name: "Coursera",
-    date: "Sep 2023",
-    credentialId: "9JYXLUUK7LMD",
-    credentialUrl: "https://www.coursera.org/account/accomplishments/certificate/9JYXLUUK7LMD",
-    category: "AI/Data",
-    skills: ["Generative AI", "AI concepts"],
-  },
-  {
-    title: ["AWS Cloud Practitioner Essentials"],
-    issuer: "Amazon Web Services (AWS)",
-    company_name: "Amazon Web Services (AWS)",
-    category: "Cloud",
-    skills: ["AWS", "Cloud fundamentals"],
-  },
-  {
-    title: ["Design Thinking"],
-    issuer: "IBM",
-    company_name: "IBM",
-    category: "Development",
-    skills: ["Design thinking", "Problem solving"],
-  },
-  {
-    title: ["Service Learning Internship – Content Creation & App Development"],
-    issuer: "Service Learning",
-    company_name: "Service Learning",
-    category: "Development",
-    skills: ["Content creation", "App development"],
-  },
-  {
-    title: ["Domain 1 Practice: AWS SimuLearn – AWS Certified Cloud Practitioner"],
-    issuer: "Amazon Web Services (AWS)",
-    company_name: "Amazon Web Services (AWS)",
-    category: "Cloud",
-    skills: ["AWS SimuLearn", "Cloud practitioner"],
-  },
-  {
-    title: ["Introduction To Artificial Intelligence – IBM"],
-    issuer: "IBM",
-    company_name: "IBM",
-    category: "AI/Data",
-    skills: ["Artificial intelligence", "IBM"],
-  },
-  {
-    title: ["Data Science Summer School – Hertie School"],
-    issuer: "Hertie School",
-    company_name: "Hertie School",
-    category: "AI/Data",
-    skills: ["Data science", "Analytics"],
-  },
-  {
-    title: ["C Programming – Infosys"],
-    issuer: "Infosys",
-    company_name: "Infosys",
-    category: "Programming",
-    skills: ["C", "Programming"],
-  },
-  {
-    title: ["Chandrayaan-3 Mahaquiz"],
-    issuer: "Chandrayaan-3 Mahaquiz",
-    company_name: "Chandrayaan-3 Mahaquiz",
-    category: "Development",
-    skills: ["General knowledge", "Space science"],
-  },
-  {
-    title: ["Introduction to Git and GitHub – Microsoft Imagine Cup"],
-    issuer: "Microsoft Imagine Cup",
-    company_name: "Microsoft Imagine Cup",
-    category: "Development",
-    skills: ["Git", "GitHub"],
-  },
-].map((achievement, index) => ({
-  ...achievement,
-  id: achievement.title[0].toLowerCase().replace(/[^a-z0-9]+/g, "-") || `credential-${index}`,
-  icon: code,
-  iconBg: "#162338",
-  points: achievement.skills,
-}));
+export const CAD_FILES_URL =
+  "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgB9U0sSQN-lR5sbZZ3ZKAKMAeYUf38DJK-TBSROBuX5O_Q?e=n0OOut";
 
-const parallelAIImages = [parallelAI01, parallelAI02];
-const githubRepoInspectorImages = [
-  githubRepoInspector01,
-  githubRepoInspector02,
-  githubRepoInspector03,
-];
-const financialFraudDetectionImages = [
-  financialFraudDetection01,
-  financialFraudDetection02,
-  financialFraudDetection03,
-];
-const gharApanaSaImages = [gharApanaSa01];
-const ecommerceDataAnalyticsImages = [ecommerceDataAnalytics01];
-const qceraNepalSiteImages = [qceraNepalSite01, qceraNepalSite02, qceraNepalSite03];
-const payrollManagementSystemImages = [
-  payrollManagementSystem01,
-  payrollManagementSystem02,
-  payrollManagementSystem03,
-  payrollManagementSystem04,
-  payrollManagementSystem05,
-  payrollManagementSystem06,
-];
+export const profile = {
+  name: "Satvik Gupta",
+  title: "Final-Year Mechanical Engineering Student",
+  location: "Pune, Maharashtra, India",
+  email: "satvikgupta679@gmail.com",
+  phone: "+91 9226444174",
+  phoneHref: "tel:+919226444174",
+  linkedin: "https://linkedin.com/in/satvik-gupta-515aa3299",
+  github: "https://github.com/Beta555-code",
+  githubConfigured: true,
+  tagline:
+    "Designing practical engineering solutions through CAD, simulation, prototyping, and innovation.",
+  objective:
+    "Final-year Mechanical Engineering student who picks up new tools and domains quickly, stays current on global engineering and market trends, and is comfortable leading teams toward shared goals. Seeking an internship to apply design and analysis skills to real-world engineering problems.",
+  resumePath: "/cv/Satvik-Gupta-Resume.pdf",
+};
 
-const projects = [
+export const education = [
   {
-    name: "ParallelAI",
-    image: parallelAIImages[0],
-    gallery: parallelAIImages,
-    description:
-      "Autonomous multimodal agent platform handling PDFs, images, audio and text with RAG, planning, state-machine orchestration, tool execution and SSE streaming.",
-    tags: ["Python", "FastAPI", "React/Vite", "RAG", "NumPy", "Docker", "AI/LLM"].map((name) => ({ name, color: "blue-text-gradient" })),
-    source_code_link: "https://github.com/AdarshCodes1221/ParallelAI",
+    institution: "Symbiosis Institute of Technology, Pune",
+    degree: "Bachelor of Engineering in Mechanical Engineering",
+    period: "2023 – Present",
+    score: "CGPA: 8.76 / 10.00",
+    level: "4th Year Undergraduate",
+    coursework: [
+      "HVAC Systems",
+      "Li-ion Cells",
+      "Engineering Design",
+      "3D Printing",
+    ],
   },
   {
-    name: "GitHub Repo Inspector",
-    image: githubRepoInspectorImages[0],
-    gallery: githubRepoInspectorImages,
-    description:
-      "GitHub-integrated developer tool that analyzes repository health, documentation, licensing, activity and technology stacks.",
-    tags: ["React/Vite", "Node.js", "Express.js", "GitHub REST API", "GitHub OAuth", "Recharts"].map((name) => ({ name, color: "green-text-gradient" })),
-    source_code_link: "https://github.com/AdarshCodes1221/github-repo-inspector",
-  },
-  {
-    name: "Financial Fraud Detection",
-    image: financialFraudDetectionImages[0],
-    gallery: financialFraudDetectionImages,
-    description:
-      "Financial fraud detection and risk ranking combining AHP, TOPSIS and ELECTRE with AI/ML-based fraud prediction.",
-    tags: ["Python", "NumPy", "Pandas", "Scikit-learn", "AI/ML", "AHP", "TOPSIS", "ELECTRE", "MCDM"].map((name) => ({ name, color: "pink-text-gradient" })),
-    source_code_link: "https://github.com/AdarshCodes1221/-VALIDATING-AHP-TOPSIS-AND-ELECTRE-WITH-AI-FOR-REAL-TIME-FINANCIAL-FRAUD-DETECTION-",
-  },
-  {
-    name: "Ghar-Apana-Sa",
-    image: gharApanaSaImages[0],
-    gallery: gharApanaSaImages,
-    description:
-      "Responsive React/Vite real-estate application with property discovery UI, animated counters, carousel content and a DevSecOps delivery workflow.",
-    tags: ["React", "Vite", "JavaScript", "Docker", "Jenkins", "SonarQube", "DevSecOps"].map((name) => ({ name, color: "violet-text-gradient" })),
-    source_code_link: "https://github.com/AdarshCodes1221/Ghar-Apana-Sa",
-  },
-  {
-    name: "E-commerce Data Analytics",
-    image: ecommerceDataAnalyticsImages[0],
-    gallery: ecommerceDataAnalyticsImages,
-    description:
-      "E-commerce sales analysis using Python/Pandas, MySQL and Tableau to study revenue, customers, products and geographic performance.",
-    tags: ["Python", "Pandas", "MySQL", "SQL", "Tableau"].map((name) => ({ name, color: "orange-text-gradient" })),
-    source_code_link: "https://github.com/AdarshCodes1221/Ecommerce-Data-Analytics",
-    live_demo_link: "https://public.tableau.com/app/profile/adarsh.jha5756/viz/ecommerce_sales_dashboard_17685049646850/Dashboard1?publish=yes",
-  },
-  {
-    name: "QCERA Nepal Site",
-    image: qceraNepalSiteImages[0],
-    gallery: qceraNepalSiteImages,
-    description: "Production-oriented responsive client website for a showroom in Kathmandu, focused on products, services and business presentation.",
-    tags: ["React/TypeScript", "Modern web technologies"].map((name) => ({ name, color: "blue-text-gradient" })),
-    source_code_link: "https://github.com/AdarshCodes1221/qcera-nepal-site",
-    live_demo_link: "https://qcera-nepal.netlify.app/",
-  },
-  {
-    name: "Payroll Management System",
-    image: payrollManagementSystemImages[0],
-    gallery: payrollManagementSystemImages,
-    description: "Java desktop payroll application using Swing, MySQL and JDBC for employee records, salary calculation and payroll reporting.",
-    tags: ["Java", "Swing", "MySQL", "JDBC"].map((name) => ({ name, color: "green-text-gradient" })),
-    source_code_link: "https://github.com/AdarshCodes1221/Payroll-Management-system",
+    institution: "Valmiki Shiksha Sadan",
+    degree: "Higher Secondary School (+2)",
+    period: "2021 – 2023",
+    score: "GPA: 3.51 / 4.0",
+    level: "Science Stream",
+    coursework: [],
   },
 ];
 
-const words = [
-  { text: "Ideas", imgPath: ideas, font: "Arial, sans-serif" },
+export const experiences = [
   {
-    text: "Concepts",
-    imgPath: concepts,
-    font: "'Courier New', Courier, monospace",
+    role: "Engineering Intern",
+    company: "FountLab Solutions Pvt. Ltd.",
+    period: "December 2025 – January 2026",
+    location: "Pune, Maharashtra, India",
+    highlights: [
+      "Assisted in pre-sales technical discussions with prospective clients, translating functional requirements into clear engineering possibilities.",
+      "Prepared and refined CAD designs for 3D printing to produce physical prototypes with clean printability and assembly fit.",
+    ],
+    tags: ["3D Printing", "CAD Refinement", "Prototyping", "Client Communication"],
   },
-  {
-    text: "Designs",
-    imgPath: designs,
-    font: "'Times New Roman', Times, serif",
-  },
-  { text: "Code", imgPath: code, font: "'Fira Mono', monospace" },
-  {
-    text: "Ideas",
-    imgPath: ideas,
-    font: "'Comic Sans MS', cursive, sans-serif",
-  },
-  { text: "Concepts", imgPath: concepts, font: "'Roboto', sans-serif" },
-  { text: "Designs", imgPath: designs, font: "'Georgia', serif" },
-  { text: "Code", imgPath: code, font: "'Source Code Pro', monospace" },
 ];
 
-export { achievements, projects, words };
+export const leadership = [
+  {
+    role: "President",
+    organization: "ASHRAE Student Club, Symbiosis Institute of Technology",
+    period: "January 2026 – October 2026",
+    description:
+      "Leading student chapter activities, technical workshops, and HVAC/IEQ engineering initiatives at SIT Pune.",
+  },
+  {
+    role: "Secretary",
+    organization: "Interact Club, Small Heaven Model School",
+    period: "August 2019 – July 2020",
+    description:
+      "Coordinated club operations, student teamwork, and community-oriented initiatives.",
+  },
+];
+
+export const achievements = [
+  {
+    title: "Runner-Up, 3rd ASHRAE Region XV Paper Presentation",
+    context: "3rd CRC of ASHRAE Region XV",
+    description:
+      "Recognized as Runner-Up for technical paper presentation at the 3rd Chapter Regional Conference (CRC) of ASHRAE Region XV.",
+  },
+];
+
+export const certifications = [
+  {
+    id: "ansys-simulation-challenge",
+    title: "ANSYS Simulation Challenge",
+    issuer: "ANSYS",
+    category: "Simulation & FEA",
+    description:
+      "Technical certificate awarded for completing an engineering simulation project.",
+    skills: ["ANSYS", "Engineering Simulation"],
+  },
+  {
+    id: "fountlab-internship",
+    title: "Internship Completion Certificate",
+    issuer: "FountLab Solutions Pvt. Ltd.",
+    category: "Industry Experience",
+    date: "Dec 2025 – Jan 2026",
+    description:
+      "Awarded upon completing the Engineering Internship covering pre-sales technical discussions and 3D-printed prototype refinement.",
+    skills: ["3D Printing", "Prototyping", "Pre-Sales Engineering"],
+  },
+  {
+    id: "compex-scholarship",
+    title: "COMPEX Scholarship",
+    issuer: "Indian Embassy",
+    category: "Academic Merit",
+    description:
+      "Scholarship awarded by the Indian Embassy in recognition of academic merit for undergraduate studies.",
+    skills: ["Academic Excellence", "Mechanical Engineering"],
+  },
+  {
+    id: "mathematics-olympiad",
+    title: "Mathematics Olympiad",
+    issuer: "Mathematics Olympiad",
+    category: "Analytical Competition",
+    description:
+      "Participation certificate for competing in a high-level mathematics competition.",
+    skills: ["Applied Mathematics", "Problem Solving"],
+  },
+  {
+    id: "national-level-quiz",
+    title: "National Level Quiz",
+    issuer: "National Level Quiz",
+    category: "STEM Competition",
+    description:
+      "Participation certificate in a nationwide scientific knowledge contest.",
+    skills: ["Scientific Aptitude", "Technical Awareness"],
+  },
+];
+
+export const projectCategories = [
+  "All",
+  "Flagship Engineering",
+  "CAD & Assemblies",
+  "Sheet Metal & DfAM",
+];
+
+export const projects = [
+  {
+    id: "campus-iaq-monitoring",
+    name: "Air Quality Monitoring & Analysis Within the Campus",
+    category: "Flagship Engineering",
+    featured: true,
+    status: "Ongoing",
+    image: null,
+    gallery: [],
+    shortOverview:
+      "Multidisciplinary campus Indoor Air Quality (IAQ) monitoring and teaching-lab initiative backed by $4,900 ASHRAE funding and $4,000 industry sponsorship.",
+    objective:
+      "Establish a hands-on Indoor Environmental Quality (IEQ) monitoring and analysis setup across campus spaces to measure real-time indoor and outdoor air-quality parameters and evaluate compliance with ASHRAE Standards 62.1 and 55.",
+    contribution:
+      "Coordinating sensor deployment planning, parameter tracking, and engineering data analysis alongside ASHRAE Student Club and faculty guidance.",
+    process:
+      "Secured $4,900 in ASHRAE Undergraduate Equipment Grant funding and $4,000 in industry partner support (FountLab Solutions Pvt. Ltd.). Deploying multi-parameter IAQ sensors (tracking CO₂, CO, VOCs, PM₂.₅, PM₁₀, temperature, and humidity) across naturally and mechanically ventilated campus spaces, paired with cloud logging and dashboard visualization.",
+    concepts: [
+      "HVAC & Ventilation Effectiveness",
+      "ASHRAE Standards 62.1 & 55",
+      "IoT Environmental Sensing",
+      "Thermal Comfort & IAQ Analytics",
+    ],
+    results:
+      "Ongoing implementation: funding secured ($4,900 ASHRAE + $4,000 industry partners) and sensor deployment/data analysis actively underway.",
+    tags: ["IAQ Sensors", "ASHRAE 62.1 / 55", "HVAC", "Data Analysis", "IoT"],
+  },
+  {
+    id: "li-ion-lifecycle-testing",
+    name: "Li-Ion Cell Life-Cycle Testing",
+    category: "Flagship Engineering",
+    featured: true,
+    status: "Completed / Academic Research",
+    image: samsung25RCombined,
+    gallery: [
+      samsung25RCombined,
+      lgCombined,
+      samsung30QCombined,
+      sonyMurataCombined,
+      cellKeepingBox,
+    ],
+    shortOverview:
+      "Experimental charge–discharge life-cycle testing of cylindrical Li-ion cells with Excel degradation analysis and ML-based remaining-life prediction.",
+    objective:
+      "Evaluate capacity fade, Ampere-hour (Ah) and Watt-hour (Wh) efficiencies, and degradation behaviour of commercial 18650/21700 Li-ion cells under controlled cycling, and predict remaining cell life.",
+    contribution:
+      "Executed controlled cell testing, processed raw cycler logs in Microsoft Excel to plot discharge capacity vs. cycle curves, and supported regression and machine-learning life-prediction modelling.",
+    process:
+      "Tested cylindrical Li-ion cells (including Samsung 25R, Samsung 30Q, LG HE4, and Sony Murata) using an 8-channel battery testing system inside a custom thermal insulating box (maintained at 28 °C–33 °C) at 3C discharge rate and 100% Depth of Discharge (DOD) with 10-minute rest intervals. Exported test data to Excel for capacity-fade analysis and trained linear regression and ML models.",
+    concepts: [
+      "CC–CV Charging & 3C Cycling",
+      "Ah & Wh Efficiency Analysis",
+      "Thermal Insulation & Cell Safety",
+      "Capacity Fade & ML Prediction",
+    ],
+    results:
+      "Generated comparative discharge-capacity degradation curves and ML/regression prediction plots across tested cell chemistries without relying on high-cost industrial cyclers.",
+    tags: ["Li-ion Cells", "Microsoft Excel", "Machine Learning", "Battery Testing"],
+  },
+  {
+    id: "pcb-enclosure-dfam",
+    name: "3D-Printed Self-Designed PCB Enclosure",
+    category: "Sheet Metal & DfAM",
+    featured: true,
+    status: "Completed",
+    image: pcbEnclosure,
+    gallery: [pcbEnclosure],
+    shortOverview:
+      "Custom CAD PCB enclosure designed specifically for Design-for-Additive-Manufacturing (DfAM) and fabricated via 3D printing.",
+    objective:
+      "Design a protective, mountable PCB enclosure in CAD optimized for 3D printing, ensuring clean port access, fastener alignment, and printability.",
+    contribution:
+      "Independently modelled the multi-part enclosure geometry in CAD and prepared the design for additive manufacturing.",
+    process:
+      "Created a dark rectangular main housing paired with a green top mounting plate featuring two slotted mounting holes, a raised blue central port block with dual fastener holes and a rounded rectangular connector opening, and a curved lower detail with three circular pass-through openings.",
+    concepts: [
+      "Design for Additive Manufacturing (DfAM)",
+      "Enclosure Packaging & Clearances",
+      "Slotted & Boss Mounting Features",
+      "3D Printing Prototyping",
+    ],
+    results:
+      "Successfully 3D printed the self-designed enclosure as part of a DfAM project.",
+    tags: ["CAD", "DfAM", "3D Printing", "Enclosure Design"],
+  },
+  {
+    id: "sheet-metal-bracket",
+    name: "Sheet-Metal Bracket CAD Design",
+    category: "Sheet Metal & DfAM",
+    featured: true,
+    status: "CAD Design",
+    image: sheetMetalBracket,
+    gallery: [sheetMetalBracket],
+    shortOverview:
+      "Multi-flange sheet-metal mounting bracket modelled in CAD with a central circular bore, bolt-hole flanges, and a reinforcing rib.",
+    objective:
+      "Develop a compact, rigid sheet-metal mounting bracket capable of supporting multi-axis fastening while keeping material thickness uniform.",
+    contribution:
+      "Modelled the complete sheet-metal bracket geometry, bend reliefs, mounting hole pattern, and structural stiffening rib in CAD.",
+    process:
+      "Constructed a central planar web with a large circular bore, bent upward and downward mounting flanges each carrying dual circular fastener holes, an additional perpendicular side flange, and a triangular reinforcing gusset rib across the primary bend.",
+    concepts: [
+      "Sheet-Metal Bend Geometry",
+      "Structural Rib / Gusset Stiffening",
+      "Multi-Flange Fastener Layout",
+      "Design for Manufacturability (DFM)",
+    ],
+    results:
+      "Completed 3D CAD part model and STEP geometry ready for downstream engineering review.",
+    tags: ["Sheet Metal", "CAD", "Gusset Rib", "Mechanical Design"],
+  },
+  {
+    id: "hydraulic-claw-machine",
+    name: "Hydraulic Claw Machine",
+    category: "Flagship Engineering",
+    featured: true,
+    status: "Completed",
+    image: null,
+    gallery: [],
+    shortOverview:
+      "Mechanical gripper and articulated arm mechanism designed and fabricated using Pascal's law hydraulic actuation.",
+    objective:
+      "Design and fabricate a functional hydraulic claw mechanism demonstrating fluid power transmission and mechanical advantage.",
+    contribution:
+      "Designed the linkage and hydraulic actuation layout and fabricated the physical claw assembly.",
+    process:
+      "Applied Pascal's law principles using interconnected fluid-filled cylinders to convert manual input force into controlled multi-axis gripping motion at the claw end-effector.",
+    concepts: [
+      "Pascal's Law",
+      "Fluid Power Transmission",
+      "Linkage & Gripper Kinematics",
+      "Physical Fabrication",
+    ],
+    results:
+      "Fabricated a working hydraulic claw mechanism. (Additional project photographs can be added when available.)",
+    tags: ["Pascal's Law", "Hydraulics", "Mechanism Design", "Fabrication"],
+  },
+  {
+    id: "solar-cooker",
+    name: "Solar Cooker",
+    category: "Flagship Engineering",
+    featured: false,
+    status: "Completed",
+    image: null,
+    gallery: [],
+    shortOverview:
+      "Reflective-surface solar thermal cooking box built with mirrors and a steel container to harness solar energy.",
+    objective:
+      "Design and build a low-cost solar thermal cooking unit capable of concentrating solar radiation and retaining heat.",
+    contribution:
+      "Constructed the reflective-surface enclosure and integrated the steel cooking vessel for solar heat absorption.",
+    process:
+      "Arranged angled mirror panels inside an insulated box to reflect incoming solar irradiance onto a dark/steel container, minimizing convective heat loss.",
+    concepts: [
+      "Solar Thermal Concentration",
+      "Radiative Heat Transfer",
+      "Thermal Insulation",
+      "Renewable Energy Application",
+    ],
+    results:
+      "Built a functional reflective-surface solar cooker. (Additional project photographs can be added when available.)",
+    tags: ["Solar Energy", "Heat Transfer", "Thermal Design", "Fabrication"],
+  },
+  {
+    id: "wind-tunnel-assembly",
+    name: "Subsonic Wind Tunnel Assembly & Sectional View",
+    category: "CAD & Assemblies",
+    featured: true,
+    status: "CAD Design",
+    image: windTunnelSectional,
+    gallery: [windTunnelSectional, windTunnelAssembly],
+    shortOverview:
+      "Full 3D CAD assembly and cutaway sectional model of a subsonic wind tunnel with contraction cone, flow straighteners, test section, and diffuser.",
+    objective:
+      "Model a complete subsonic wind tunnel assembly in CAD to visualize internal airflow conditioning stages and structural mounting.",
+    contribution:
+      "Created the multi-part CAD assembly and sectional cutaway view highlighting internal flow-conditioning components.",
+    process:
+      "Modelled the inlet ring, settling chamber with honeycomb/screen stages, contraction cone, rectangular test section, diverging diffuser, fan housing, and twin-pedestal support base.",
+    concepts: [
+      "Fluid Mechanics & Aerodynamics",
+      "Contraction & Diffuser Geometry",
+      "Flow Conditioning",
+      "Sectional CAD Visualization",
+    ],
+    results:
+      "Produced both full-assembly and sectional-cutaway CAD renders alongside STEP assembly files.",
+    tags: ["CAD Assembly", "Wind Tunnel", "Fluid Mechanics", "Sectional View"],
+  },
+  {
+    id: "psu-sheet-metal-casing",
+    name: "Outer Sheet-Metal Casing for Power Supply Unit",
+    category: "Sheet Metal & DfAM",
+    featured: false,
+    status: "CAD Design",
+    image: psuCasing,
+    gallery: [psuCasing],
+    shortOverview:
+      "Sheet-metal PSU enclosure featuring bent mounting flanges, louver ventilation slots, radial fan grille cutout, and connector ports.",
+    objective:
+      "Design a ventilated, manufacturable sheet-metal outer casing for a power supply unit with integrated cooling and I/O cutouts.",
+    contribution:
+      "Modelled the sheet-metal housing, ventilation slot arrays, fan grille geometry, and rear/side cutouts in CAD.",
+    process:
+      "Designed a formed U-channel/flanged sheet-metal shell incorporating elongated side ventilation slots, a circular fan opening with a radial protective grille, rectangular power/switch cutouts, and corner fastening holes.",
+    concepts: [
+      "Sheet-Metal Forming & Flanges",
+      "Thermal Ventilation Cutouts",
+      "Electronic Packaging",
+      "DFM for Stamping/Laser Cutting",
+    ],
+    results:
+      "Completed 3D sheet-metal CAD model and STEP export.",
+    tags: ["Sheet Metal", "CAD", "Thermal Ventilation", "PSU Enclosure"],
+  },
+  {
+    id: "cell-keeping-box",
+    name: "Multi-Compartment Cell Keeping Box",
+    category: "Sheet Metal & DfAM",
+    featured: false,
+    status: "CAD Design",
+    image: cellKeepingBox,
+    gallery: [cellKeepingBox],
+    shortOverview:
+      "Partitioned rectangular cell-keeping enclosure with internal divider walls and side circular pass-through holes.",
+    objective:
+      "Create a structured, compartmentalized housing to safely separate and organize battery cells during handling or testing.",
+    contribution:
+      "Designed the outer box walls, internal grid partitions, and side lead/sensor pass-through holes in CAD.",
+    process:
+      "Modelled a rigid rectangular enclosure with intersecting internal divider ribs forming individual cell bays and circular side ports for wiring or thermal probe routing.",
+    concepts: [
+      "Battery Packaging & Spacing",
+      "Structural Ribbing",
+      "Thermal & Electrical Isolation",
+      "3D CAD Modelling",
+    ],
+    results:
+      "Completed CAD model and STEP geometry supporting battery-testing workflows.",
+    tags: ["CAD", "Battery Packaging", "Li-ion", "Enclosure"],
+  },
+  {
+    id: "helical-gear-assembly",
+    name: "Helical Gear Pair Assembly",
+    category: "CAD & Assemblies",
+    featured: false,
+    status: "CAD Design",
+    image: helicalGears,
+    gallery: [helicalGears],
+    shortOverview:
+      "Parallel-shaft helical gear and pinion CAD assembly featuring angled teeth for smooth power transmission.",
+    objective:
+      "Model a meshing helical gear pair on parallel shafts to study tooth helix geometry and gear-train alignment.",
+    contribution:
+      "Generated the driving pinion, driven gear, and shaft geometry and constrained them in a meshing CAD assembly.",
+    process:
+      "Modelled matching opposite-hand helical teeth on the pinion and gear with central shafts, verifying center-distance alignment and tooth engagement.",
+    concepts: [
+      "Helical Gear Kinematics",
+      "Parallel-Shaft Power Transmission",
+      "Gear Ratio & Center Distance",
+      "CAD Assembly Constraints",
+    ],
+    results:
+      "Completed meshing CAD assembly and turntable animation.",
+    tags: ["CAD Assembly", "Helical Gears", "Power Transmission", "Machine Design"],
+  },
+  {
+    id: "spur-gear-train",
+    name: "Compound Spur Gear Train Assembly",
+    category: "CAD & Assemblies",
+    featured: false,
+    status: "CAD Design",
+    image: spurGears,
+    gallery: [spurGears],
+    shortOverview:
+      "Multi-stage spur gear train CAD assembly with stepped gears and parallel shafts.",
+    objective:
+      "Model a multi-stage compound spur gear train to represent staged speed reduction and torque multiplication.",
+    contribution:
+      "Created individual spur gear stages, compound shafts, and full-train meshing constraints in CAD.",
+    process:
+      "Assembled input pinion, intermediate compound gear pair, and output gear on parallel axes with consistent module and tooth engagement.",
+    concepts: [
+      "Compound Gear Trains",
+      "Involute Spur Gear Geometry",
+      "Speed Reduction & Torque Ratio",
+      "Mechanical Assemblies",
+    ],
+    results:
+      "Completed multi-stage spur gear CAD assembly.",
+    tags: ["CAD Assembly", "Spur Gears", "Gear Train", "Machine Design"],
+  },
+  {
+    id: "ball-bearing-assembly",
+    name: "Deep-Groove Ball Bearing CAD Model",
+    category: "CAD & Assemblies",
+    featured: false,
+    status: "CAD Design",
+    image: ballBearing,
+    gallery: [ballBearing],
+    shortOverview:
+      "Precision rolling-element bearing CAD assembly with inner race, outer race, and eight spherical balls.",
+    objective:
+      "Model a standard deep-groove ball bearing assembly demonstrating concentric raceway geometry and rolling-element fit.",
+    contribution:
+      "Modelled the inner ring, outer ring, raceway grooves, and spherical rolling elements in CAD.",
+    process:
+      "Constructed grooved inner and outer races via revolved profiles and patterned eight spherical balls along the pitch circle.",
+    concepts: [
+      "Rolling-Element Bearings",
+      "Concentricity & Raceway Geometry",
+      "Shaft Support Components",
+      "Parametric CAD",
+    ],
+    results:
+      "Completed ball bearing CAD assembly and STEP file.",
+    tags: ["CAD", "Ball Bearing", "Machine Elements", "Mechanical Design"],
+  },
+  {
+    id: "cotter-joint-assembly",
+    name: "Socket & Spigot Cotter Joint Assembly",
+    category: "CAD & Assemblies",
+    featured: false,
+    status: "CAD Design",
+    image: cotterJoint,
+    gallery: [cotterJoint],
+    shortOverview:
+      "Axial-load mechanical joint CAD assembly comprising a spigot rod, socket collar, and tapered cotter key.",
+    objective:
+      "Model a classic socket-and-spigot cotter joint for joining two coaxial rods subjected to axial tensile or compressive loads.",
+    contribution:
+      "Modelled the spigot, socket, and tapered cotter key and assembled them with proper slot alignment.",
+    process:
+      "Designed the stepped spigot end, matching socket sleeve with rectangular cotter slot, and tapered cotter wedge to lock the coaxial rods.",
+    concepts: [
+      "Machine Joint Design",
+      "Axial Shear & Bearing Stress",
+      "Tapered Wedge Locking",
+      "CAD Assembly",
+    ],
+    results:
+      "Completed cotter joint CAD assembly and motion/analysis visualization.",
+    tags: ["CAD Assembly", "Cotter Joint", "Machine Design", "Mechanical Joints"],
+  },
+  {
+    id: "knuckle-joint-assembly",
+    name: "Knuckle Joint Assembly",
+    category: "CAD & Assemblies",
+    featured: false,
+    status: "CAD Design",
+    image: knuckleJoint,
+    gallery: [knuckleJoint],
+    shortOverview:
+      "Articulated pin-connected knuckle joint CAD assembly with eye end, fork end, knuckle pin, collar, and retaining pin.",
+    objective:
+      "Model a knuckle joint assembly allowing limited angular articulation between two rods under axial tension.",
+    contribution:
+      "Modelled all five mating components (eye end, double-eye fork end, knuckle pin, collar, and taper/split pin) and constrained the assembly.",
+    process:
+      "Built the hexagonal-transition eye and fork rods, aligned the coaxial pin bores, and secured the knuckle pin using the collar and retaining pin.",
+    concepts: [
+      "Articulated Pin Joints",
+      "Double-Shear Pin Loading",
+      "Clearance & Fit",
+      "Multi-Part CAD Assembly",
+    ],
+    results:
+      "Completed knuckle joint CAD assembly and STEP model.",
+    tags: ["CAD Assembly", "Knuckle Joint", "Machine Design", "Mechanical Joints"],
+  },
+];
+
+export const featuredProjects = projects.filter((p) =>
+  [
+    "campus-iaq-monitoring",
+    "li-ion-lifecycle-testing",
+    "hydraulic-claw-machine",
+    "solar-cooker",
+  ].includes(p.id)
+);
+
+export const CAD_ONEDRIVE_LINKS = {
+  "pcb-enclosure-dfam":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgBNsCPIPR7ESJADXZH-jzVqAQPbgrXtCgPHzeJwD3V5D-Y?e=ZkGv54",
+  "helical-gear-assembly":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgD0SOTfUSDKTLaExccOtqF3AbAJXRFgEB6Q-oh1yrxu2GE?e=xlofwu",
+  "spur-gear-train":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgB1qqB4N-L8SpTbyGFffGYAAcFzN0lg1EQwNDY0n1Rx86U?e=dl7XOV",
+  "wind-tunnel-assembly":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgDTcATTF-6ATpEigRCqnBEZAZQMJZsM5SnltysZzpQHBr4?e=dtmDl1",
+  "ball-bearing-assembly":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgBFsTH-mz0xRojtDAYNJVr-ATXWwglLg-s03lBGoOYTtYs?e=s37xc0",
+  "sheet-metal-bracket":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgA3jxzZEVyOQq_JqhEpkPVZAct-DJWNn4j9MXwZPM7qAA4?e=Z8AZ8Z",
+  "cell-keeping-box":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgAY2LiALO0fQaPKFTz6UsaOAagsuiP0jnbUm8EYcufajR0?e=PHqWaQ",
+  "cotter-joint-assembly":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgACFXOpHPKqTJhM510QuTRgAUcbiruQkemp0T9LHzLKXhw?e=D5oChV",
+  "knuckle-joint-assembly":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgBiZNS1U1ikTJWvVD8bKzfoASatxhFyIgLt6SmZj_Bbkos?e=jjGrBZ",
+  "psu-sheet-metal-casing":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgAWqgIRvyCwToIEcZPSbbZ4AdKBe_hPh99xn-4HTKWv_04?e=jxMfdO",
+};
+
+const CAD_DISPLAY_ORDER = [
+  { id: "pcb-enclosure-dfam", title: "3D-Printed PCB Enclosure" },
+  { id: "helical-gear-assembly", title: "Assembly of Helical Gears" },
+  { id: "spur-gear-train", title: "Spur Gear" },
+  { id: "wind-tunnel-assembly", title: "Wind Tunnel" },
+  { id: "ball-bearing-assembly", title: "Ball Bearing" },
+  { id: "sheet-metal-bracket", title: "Sheet-Metal Bracket" },
+  { id: "cell-keeping-box", title: "Cell Keeping Box" },
+  { id: "cotter-joint-assembly", title: "Cotter Joint" },
+  { id: "knuckle-joint-assembly", title: "Knuckle Joint" },
+  { id: "psu-sheet-metal-casing", title: "Outer Sheet Metal for Power Supply" },
+];
+
+export const cadProjects = CAD_DISPLAY_ORDER.map(({ id, title }) => {
+  const base = projects.find((p) => p.id === id);
+  return {
+    ...base,
+    name: title,
+    filesUrl: CAD_ONEDRIVE_LINKS[id],
+  };
+});
+
+export const words = [
+  { text: "CAD", imgPath: designs, font: "'Space Grotesk', sans-serif" },
+  { text: "Simulation", imgPath: concepts, font: "'Courier New', monospace" },
+  { text: "Prototypes", imgPath: ideas, font: "'Georgia', serif" },
+  { text: "Systems", imgPath: code, font: "'Fira Mono', monospace" },
+  { text: "CAD", imgPath: designs, font: "'Space Grotesk', sans-serif" },
+  { text: "Simulation", imgPath: concepts, font: "'Courier New', monospace" },
+  { text: "Prototypes", imgPath: ideas, font: "'Georgia', serif" },
+  { text: "Systems", imgPath: code, font: "'Fira Mono', monospace" },
+];

@@ -1,272 +1,150 @@
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
-import logo from "../assets/logo.png";
-import SectionPreview from "./SectionPreview";
-import useNavPeek from "../reactbits/hooks/useNavPeek";
+import { Link, useLocation } from "react-router-dom";
+import { logo } from "../assets";
+import { profile } from "../constants";
 
 const NAV_LINKS = [
-  { title: "about", href: "#about" },
-  { title: "skills", href: "#skills" },
-  { title: "projects", href: "#projects" },
-  { title: "achievements", href: "#achievements" },
-  { title: "contact", href: "#contact" },
+  { title: "About", href: "/#about" },
+  { title: "Skills", href: "/#skills" },
+  { title: "Projects", href: "/#projects" },
+  { title: "CAD Projects", href: "/cad-projects", isRoute: true },
+  { title: "Experience", href: "/#experience" },
+  { title: "Contact", href: "/#contact" },
 ];
-
-const opacity = {
-  initial: { opacity: 0 },
-  open: { opacity: 1, transition: { duration: 0.35 } },
-  closed: { opacity: 0, transition: { duration: 0.35 } },
-};
-const height = {
-  initial: { height: 0 },
-  enter: {
-    height: "auto",
-    transition: { duration: 1, ease: [0.76, 0, 0.24, 1] },
-  },
-  exit: { height: 0, transition: { duration: 1, ease: [0.76, 0, 0.24, 1] } },
-};
-const blur = {
-  initial: { filter: "blur(0px)", opacity: 1 },
-  open: { filter: "blur(4px)", opacity: 0.6, transition: { duration: 0.3 } },
-  closed: { filter: "blur(0px)", opacity: 1, transition: { duration: 0.3 } },
-};
-const translate = {
-  initial: { y: "100%", opacity: 0 },
-  enter: (i) => ({
-    y: 0,
-    opacity: 1,
-    transition: { duration: 1, ease: [0.76, 0, 0.24, 1], delay: i[0] },
-  }),
-  exit: (i) => ({
-    y: "100%",
-    opacity: 0,
-    transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1], delay: i[1] },
-  }),
-};
-
-function getChars(word) {
-  return word.split("").map((char, i) => (
-    <motion.span
-      className="pointer-events-none"
-      custom={[i * 0.02, (word.length - i) * 0.01]}
-      variants={translate}
-      initial="initial"
-      animate="enter"
-      exit="exit"
-      key={char + i}
-      style={{ display: "inline-block" }}
-    >
-      {char}
-    </motion.span>
-  ));
-}
 
 const Navbar = () => {
   const [isActive, setIsActive] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const {
-    isHovering,
-    focusedIndex,
-    handleEnter,
-    handleLeave,
-    handleClick,
-  } = useNavPeek(NAV_LINKS);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 200) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 40);
     };
-
     window.addEventListener("scroll", handleScroll);
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    setIsActive(false);
+  }, [location.pathname, location.hash]);
+
   return (
-    <motion.header
-      className={`z-30 fixed top-0 left-0 w-full transition-colors duration-500 ease-in  ${
-        scrolled ? "backdrop-blur-xl" : ""
-      } `}
-      style={{
-        background: scrolled ? "rgba(10,10,20,0.8)" : "transparent",
-      }}
-      initial={{ y: -80 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.8 }}
+    <header
+      className={`z-30 fixed top-0 left-0 w-full transition-colors duration-300 ${
+        scrolled
+          ? "backdrop-blur-xl border-b border-cyan-500/15 bg-[#070b14]/90"
+          : "border-b border-transparent bg-[#070b14]/60 backdrop-blur-md"
+      }`}
     >
-      <div className="flex items-center justify-between max-w-8xl my-2 mx-4 relative">
-        <a href="#hero" className="flex mx-6 items-center justify-center">
+      <div className="flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 py-3">
+        <Link
+          to="/"
+          className="flex items-center gap-3 group shrink-0"
+          aria-label="Satvik Gupta Home"
+        >
           <img
             src={logo}
-            alt="Adarsh Jha logo"
-            className="h-16 w-16 object-contain sm:h-20 sm:w-20"
+            alt="Satvik Gupta monogram"
+            className="h-9 w-9 sm:h-10 sm:w-10 object-contain"
           />
-        </a>
-        <button
-          onClick={() => setIsActive((v) => !v)}
-          className="flex items-center justify-center gap-3 m-0 p-0 h-6 bg-transparent text-base font-normal"
-          style={{ margin: window.innerWidth >= 600 ? "20px" : "15px" }}
+          <div className="hidden sm:block">
+            <p className="text-sm font-bold tracking-wide text-white group-hover:text-cyan-300 transition-colors">
+              SATVIK GUPTA
+            </p>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-cyan-400/75">
+              Mechanical Engineering
+            </p>
+          </div>
+        </Link>
+
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-6"
         >
-          <div
-            className="relative flex items-center text-[22px]"
-            style={{ minWidth: 60 }}
+          {NAV_LINKS.map((link) =>
+            link.isRoute ? (
+              <Link
+                key={link.title}
+                to={link.href}
+                className={`text-xs font-medium uppercase tracking-[0.15em] transition-colors ${
+                  location.pathname === link.href
+                    ? "text-cyan-300"
+                    : "text-slate-300 hover:text-cyan-300"
+                }`}
+              >
+                {link.title}
+              </Link>
+            ) : (
+              <a
+                key={link.title}
+                href={link.href}
+                className="text-xs font-medium uppercase tracking-[0.15em] text-slate-300 hover:text-cyan-300 transition-colors"
+              >
+                {link.title}
+              </a>
+            )
+          )}
+        </nav>
+
+        <div className="flex items-center gap-3 shrink-0">
+          <a
+            href={profile.resumePath}
+            download="Satvik-Gupta-Resume.pdf"
+            className="inline-flex items-center rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-cyan-200 hover:bg-cyan-400 hover:text-slate-950 transition-colors"
           >
-            <motion.p
-              variants={opacity}
-              animate={!isActive ? "open" : "closed"}
-              className="transition-opacity"
-              style={{
-                margin: 0,
-                position: !isActive ? "static" : "absolute",
-                left: 0,
-              }}
-            >
-              Menu
-            </motion.p>
-            <motion.p
-              variants={opacity}
-              animate={isActive ? "open" : "closed"}
-              className="transition-opacity"
-              style={{
-                margin: 0,
-                position: isActive ? "static" : "absolute",
-                left: 0,
-              }}
-            >
-              Close
-            </motion.p>
-          </div>
-          <div className="relative w-[22.5px] h-[16px] flex flex-col justify-center items-center mx-2">
-            {/* Top line */}
-            <motion.span
-              className="absolute left-0 w-full h-[1px] bg-white block"
-              style={{ top: 0 }}
-              animate={
-                isActive ? { rotate: 45, top: "7.5px" } : { rotate: 0, top: 0 }
-              }
-              transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
-            />
-            {/* Middle line */}
-            <motion.span
-              className="absolute left-0 w-full h-[1px] bg-white block"
-              style={{ top: "7.5px" }}
-              animate={
-                isActive
-                  ? { opacity: 0 }
-                  : { opacity: 1, rotate: 0, top: "7.5px" }
-              }
-              transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
-            />
-            {/* Bottom line */}
-            <motion.span
-              className="absolute left-0 w-full h-[1px] bg-white block"
-              style={{ top: "15px" }}
-              animate={
-                isActive
-                  ? { rotate: -45, top: "7.5px" }
-                  : { rotate: 0, top: "15px" }
-              }
-              transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
-            />
-          </div>
-        </button>
+            Resume
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setIsActive((v) => !v)}
+            aria-expanded={isActive}
+            aria-label={isActive ? "Close navigation menu" : "Open navigation menu"}
+            className="lg:hidden flex items-center justify-center px-3 py-2 rounded-lg border border-white/10 bg-white/[0.04] hover:border-cyan-400/40 text-xs font-medium uppercase tracking-[0.14em] text-white transition-colors"
+          >
+            {isActive ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
-      <motion.div
-        variants={height}
-        initial="initial"
-        animate={isActive ? "enter" : "exit"}
-        className="w-full left-0 absolute"
-        style={{ zIndex: 20, background: "rgba(7,8,13,0.9)" }}
-      >
-        <AnimatePresence>
-          {isActive && (
-            <motion.div
-              className="flex flex-row justify-between items-center w-full max-w-8xl mx-auto relative min-h-[60vh]"
-              style={{ minHeight: 600 }}
-            >
-              <div className="flex flex-wrap items-start gap-1 w-2/3 pl-8">
-                {NAV_LINKS.map((link, idx) => (
+
+      <AnimatePresence>
+        {isActive && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="lg:hidden border-b border-cyan-500/20 bg-[#070b14]/98 overflow-hidden"
+          >
+            <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
+              {NAV_LINKS.map((link) =>
+                link.isRoute ? (
+                  <Link
+                    key={link.title}
+                    to={link.href}
+                    onClick={() => setIsActive(false)}
+                    className="py-1.5 text-sm font-semibold uppercase tracking-[0.15em] text-cyan-200 hover:text-white"
+                  >
+                    {link.title}
+                  </Link>
+                ) : (
                   <a
                     key={link.title}
                     href={link.href}
-                    className="group cursor-pointer rounded-lg px-3 py-2 text-5xl md:text-7xl font-extrabold uppercase transition-all duration-200 whitespace-nowrap text-left relative"
-                    style={{ minHeight: "4.5rem" }}
-                    onMouseOver={() => {
-                      handleEnter(idx);
-                    }}
-                    onMouseLeave={handleLeave}
-                    onClick={() => {
-                      setIsActive(false);
-                      handleClick(idx);
-                    }}
+                    onClick={() => setIsActive(false)}
+                    className="py-1.5 text-sm font-semibold uppercase tracking-[0.15em] text-slate-200 hover:text-cyan-300"
                   >
-                    <motion.p
-                      variants={blur}
-                      animate={
-                        isHovering && focusedIndex !== idx ? "open" : "closed"
-                      }
-                      style={{
-                        display: "inline-block",
-                        margin: 0,
-                        color:
-                          focusedIndex === idx && isHovering
-                            ? "#fff"
-                            : "#8eadff",
-                        transition: "color 0.3s, text-shadow 0.3s",
-                        textShadow:
-                          focusedIndex === idx && isHovering
-                            ? "0 0 10px #fff, 0 0 100px #121212"
-                            : "none",
-                      }}
-                    >
-                      {getChars(link.title.toUpperCase())}
-                    </motion.p>
-                    <motion.div
-                      layoutId={`${isActive ? "" : "underline"}`}
-                      className="absolute left-0 bottom-0 h-[4px] rounded origin-left"
-                      style={{
-                        background:
-                          focusedIndex === idx && isHovering
-                            ? "#fff"
-                            : "#8eadff",
-                      }}
-                      initial={{ width: 0, opacity: 0 }}
-                      animate={
-                        focusedIndex === idx && isHovering
-                          ? { width: "100%", opacity: 1 }
-                          : { width: 0, opacity: 0 }
-                      }
-                      transition={{ duration: 0.3, ease: [0.76, 0, 0.24, 1] }}
-                    />
+                    {link.title}
                   </a>
-                ))}
-              </div>
-              {isActive && (
-                <motion.div
-                  variants={opacity}
-                  initial="initial"
-                  animate="open"
-                  className="hidden md:flex items-center justify-start w-1/3 h-full"
-                  style={{ minHeight: 200 }}
-                >
-                  <SectionPreview sectionIndex={focusedIndex} />
-                </motion.div>
+                )
               )}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-      <div className="pointer-events-none fixed bottom-5 left-6 z-40 hidden gap-4 text-xs uppercase tracking-[0.18em] text-white/45 md:flex">
-        <a className="pointer-events-auto hover:text-white" href="https://github.com/AdarshCodes1221" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a className="pointer-events-auto hover:text-white" href="https://www.linkedin.com/in/adarsh-jha-46a0041bb/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a className="pointer-events-auto hover:text-white" href="http://adarshjha.com.np/" target="_blank" rel="noopener noreferrer">Portfolio</a>
-      </div>
-    </motion.header>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
 

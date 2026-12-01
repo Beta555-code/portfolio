@@ -1,55 +1,80 @@
 import { motion } from "framer-motion";
 import React from "react";
-import { Tilt } from "react-tilt";
+import { profile } from "../constants";
+import { relevantCoursework } from "../constants/skills";
 import { SectionWrapper } from "../hoc";
 import { styles } from "../styles";
 import { fadeIn, textVariant } from "../utils/motion";
 
-const ServiceCard = ({ index, title, icon }) => (
-  <Tilt className="xs:w-[255px] w-full">
-    <motion.div
-      variants={fadeIn("right", "spring", index * 0.5, 0.75)}
-      className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card"
-    >
-      <div
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className="bg-[#111522] rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col"
-      >
-        <img
-          src={icon}
-          alt="web-development"
-          className="w-16 h-16 object-contain"
-        />
-
-        <h3 className="text-white text-[20px] font-bold text-center">
-          {title}
-        </h3>
-      </div>
-    </motion.div>
-  </Tilt>
-);
+const HIGHLIGHTS = [
+  { label: "Institution", value: "SIT Pune (2023–Present)" },
+  { label: "CGPA", value: "8.76 / 10.00" },
+  { label: "Location", value: "Pune, Maharashtra, India" },
+  { label: "Target Role", value: "Mechanical Design / Analysis Intern" },
+];
 
 const About = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>Overview.</h2>
+        <p className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-300">
+          Introduction
+        </p>
+        <h2 className={styles.sectionHeadText}>About Me.</h2>
       </motion.div>
 
-      <motion.p
-        variants={fadeIn("", "", 0.1, 1)}
-        className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
-      >
-        I'm Adarsh Jha, a Computer Science undergraduate interested in software
-        engineering, cloud and AWS, data/AI, and cybersecurity. I enjoy turning
-        ideas into practical projects across web, data and infrastructure while
-        continuing to deepen my technical foundations.
-      </motion.p>
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <motion.div
+          variants={fadeIn("", "", 0.1, 0.8)}
+          className="lg:col-span-7 space-y-4"
+        >
+          <p className="text-slate-300 text-base sm:text-[17px] leading-[30px]">
+            {profile.objective}
+          </p>
+          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+            As a 4th-year Mechanical Engineering undergraduate at Symbiosis
+            Institute of Technology, Pune, my work bridges 3D CAD modelling,
+            Design for Additive Manufacturing (DfAM), engineering simulation,
+            and hands-on experimental systems—from campus indoor air quality
+            monitoring to Li-ion cell life-cycle testing.
+          </p>
+
+          <div className="pt-2">
+            <p className="text-xs font-mono uppercase tracking-[0.18em] text-emerald-300 mb-3">
+              Relevant Coursework
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {relevantCoursework.map((course) => (
+                <span
+                  key={course}
+                  className="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-medium text-emerald-200"
+                >
+                  {course}
+                </span>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          variants={fadeIn("left", "tween", 0.2, 0.8)}
+          className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4"
+        >
+          {HIGHLIGHTS.map((item) => (
+            <div
+              key={item.label}
+              className="rounded-xl border border-cyan-400/20 bg-[#0d1526] p-4"
+            >
+              <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-cyan-300/80">
+                {item.label}
+              </p>
+              <p className="mt-2 text-sm sm:text-base font-semibold text-white">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
     </>
   );
 };

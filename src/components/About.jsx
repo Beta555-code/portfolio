@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import React from "react";
-import { exhaustManifold } from "../assets";
+import { exhaustManifold, pcbEnclosure, psuCasing } from "../assets";
 import { CAD_ONEDRIVE_LINKS, profile } from "../constants";
 import { relevantCoursework } from "../constants/skills";
 import { SectionWrapper } from "../hoc";
@@ -56,30 +56,49 @@ const About = () => {
             </div>
           </div>
 
-          <div className="pt-3">
-            <a
-              href={CAD_ONEDRIVE_LINKS["simple-exhaust-manifold"]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-xl border border-cyan-400/25 bg-[#0d1526] p-3.5 hover:border-cyan-400/60 transition-colors"
-            >
-              <img
-                src={exhaustManifold}
-                alt="Simple Exhaust Manifold CAD"
-                className="h-16 w-20 rounded-lg bg-[#070b14] object-contain p-1 border border-white/10 shrink-0"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-cyan-300">
-                  Featured CAD Model
-                </p>
-                <p className="text-sm font-bold text-white group-hover:text-cyan-200 transition-colors">
-                  Simple Exhaust Manifold
-                </p>
-                <p className="text-xs text-slate-400">
-                  View CAD project files on OneDrive ↗
-                </p>
-              </div>
-            </a>
+          <div className="pt-3 space-y-2.5">
+            {[
+              {
+                title: "Simple Exhaust Manifold",
+                image: exhaustManifold,
+                href: CAD_ONEDRIVE_LINKS["simple-exhaust-manifold"],
+              },
+              {
+                title: "Outer Sheet Metal for Power Supply",
+                image: psuCasing,
+                href: CAD_ONEDRIVE_LINKS["psu-sheet-metal-casing"],
+              },
+              {
+                title: "3D-Printed PCB Enclosure",
+                image: pcbEnclosure,
+                href: CAD_ONEDRIVE_LINKS["pcb-enclosure-dfam"],
+              },
+            ].map((item) => (
+              <a
+                key={item.title}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 rounded-xl border border-cyan-400/25 bg-[#0d1526] p-3.5 hover:border-cyan-400/60 transition-colors"
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="h-16 w-20 rounded-lg bg-[#070b14] object-contain p-1 border border-white/10 shrink-0"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-cyan-300">
+                    Featured CAD Model
+                  </p>
+                  <p className="text-sm font-bold text-white group-hover:text-cyan-200 transition-colors">
+                    {item.title}
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    View CAD project files on OneDrive ↗
+                  </p>
+                </div>
+              </a>
+            ))}
           </div>
         </motion.div>
 

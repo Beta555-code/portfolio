@@ -596,6 +596,7 @@ export const CAD_ONEDRIVE_LINKS = {
 
 const CAD_DISPLAY_ORDER = [
   { id: "simple-exhaust-manifold", title: "Simple Exhaust Manifold" },
+  { id: "psu-sheet-metal-casing", title: "Outer Sheet Metal for Power Supply" },
   { id: "pcb-enclosure-dfam", title: "3D-Printed PCB Enclosure" },
   { id: "helical-gear-assembly", title: "Assembly of Helical Gears" },
   { id: "spur-gear-train", title: "Spur Gear" },
@@ -605,7 +606,6 @@ const CAD_DISPLAY_ORDER = [
   { id: "cell-keeping-box", title: "Cell Keeping Box" },
   { id: "cotter-joint-assembly", title: "Cotter Joint" },
   { id: "knuckle-joint-assembly", title: "Knuckle Joint" },
-  { id: "psu-sheet-metal-casing", title: "Outer Sheet Metal for Power Supply" },
 ];
 
 export const cadProjects = CAD_DISPLAY_ORDER.map(({ id, title }) => {

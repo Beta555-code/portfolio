@@ -55,6 +55,16 @@ const Leadership = () => {
               <span className="inline-block rounded-full border border-emerald-400/35 bg-emerald-400/15 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-emerald-300">
                 {item.context}
               </span>
+              {item.image && (
+                <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#070b14]">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-48 object-cover"
+                  />
+                </div>
+              )}
               <h3 className="mt-4 text-xl font-bold text-white">
                 {item.title}
               </h3>

@@ -1,4 +1,7 @@
 import {
+  aqiIndoor,
+  aqiOutdoor,
+  ashraeCrcRunnerup,
   ballBearing,
   cellKeepingBox,
   code,
@@ -15,6 +18,7 @@ import {
   samsung25RCombined,
   samsung30QCombined,
   sheetMetalBracket,
+  solarCooker,
   sonyMurataCombined,
   spurGears,
   windTunnelAssembly,
@@ -100,6 +104,7 @@ export const achievements = [
   {
     title: "Runner-Up, 3rd ASHRAE Region XV Paper Presentation",
     context: "3rd CRC of ASHRAE Region XV",
+    image: ashraeCrcRunnerup,
     description:
       "Recognized as Runner-Up for technical paper presentation at the 3rd Chapter Regional Conference (CRC) of ASHRAE Region XV.",
   },
@@ -194,8 +199,8 @@ export const projects = [
     category: "Flagship Engineering",
     featured: true,
     status: "Ongoing",
-    image: null,
-    gallery: [],
+    image: aqiIndoor,
+    gallery: [aqiIndoor, aqiOutdoor],
     shortOverview:
       "Multidisciplinary campus Indoor Air Quality (IAQ) monitoring and teaching-lab initiative backed by $4,900 ASHRAE funding and $4,000 industry sponsorship.",
     objective:
@@ -320,8 +325,6 @@ export const projects = [
       "Linkage & Gripper Kinematics",
       "Physical Fabrication",
     ],
-    results:
-      "Fabricated a working hydraulic claw mechanism. (Additional project photographs can be added when available.)",
     tags: ["Pascal's Law", "Hydraulics", "Mechanism Design", "Fabrication"],
   },
   {
@@ -330,8 +333,8 @@ export const projects = [
     category: "Flagship Engineering",
     featured: false,
     status: "Completed",
-    image: null,
-    gallery: [],
+    image: solarCooker,
+    gallery: [solarCooker],
     shortOverview:
       "Reflective-surface solar thermal cooking box built with mirrors and a steel container to harness solar energy.",
     objective:
@@ -346,8 +349,6 @@ export const projects = [
       "Thermal Insulation",
       "Renewable Energy Application",
     ],
-    results:
-      "Built a functional reflective-surface solar cooker. (Additional project photographs can be added when available.)",
     tags: ["Solar Energy", "Heat Transfer", "Thermal Design", "Fabrication"],
   },
   {

@@ -25,6 +25,10 @@ import lgCombined from "./project/li-ion/LG_combined.png";
 import samsung25RCombined from "./project/li-ion/Samsung_25R_combined.png";
 import samsung30QCombined from "./project/li-ion/Samsung_30Q_combined.png";
 import sonyMurataCombined from "./project/li-ion/Sony_Murata_combined.png";
+import solarCooker from "./project/solar-cooker.jpg";
+import ashraeCrcRunnerup from "./project/ashrae-crc-runnerup.jpg";
+import aqiIndoor from "./project/aqi-indoor.jpg";
+import aqiOutdoor from "./project/aqi-outdoor.jpg";
 
 export {
   github,
@@ -51,4 +55,8 @@ export {
   samsung25RCombined,
   samsung30QCombined,
   sonyMurataCombined,
+  solarCooker,
+  ashraeCrcRunnerup,
+  aqiIndoor,
+  aqiOutdoor,
 };

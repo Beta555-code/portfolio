@@ -3,8 +3,7 @@ import { useEffect, useState } from "react";
 import {
   exhaustManifold,
   pcbEnclosure,
-  sheetMetalBracket,
-  windTunnelSectional,
+  psuCasing,
 } from "../assets";
 import { profile } from "../constants";
 import useParallax from "../reactbits/hooks/useParallax";
@@ -18,14 +17,14 @@ const HERO_CAD_SHOWCASE = [
     image: exhaustManifold,
   },
   {
+    label: "PSU Sheet-Metal Casing",
+    subtitle: "Sheet Metal Enclosure",
+    image: psuCasing,
+  },
+  {
     label: "PCB Enclosure (DfAM)",
     subtitle: "3D-Printed CAD Model",
     image: pcbEnclosure,
-  },
-  {
-    label: "Wind Tunnel Section",
-    subtitle: "Fluid Systems Assembly",
-    image: windTunnelSectional,
   },
 ];
 

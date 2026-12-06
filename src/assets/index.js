@@ -9,6 +9,7 @@ import designs from "./badge/designs.svg";
 import ideas from "./badge/ideas.svg";
 
 import pcbEnclosure from "./project/cad/pcb-enclosure.png";
+import exhaustManifold from "./project/cad/exhaust-manifold.jpg";
 import sheetMetalBracket from "./project/cad/sheet-metal-bracket.png";
 import helicalGears from "./project/cad/helical-gears.png";
 import spurGears from "./project/cad/spur-gears.png";
@@ -35,6 +36,7 @@ export {
   designs,
   code,
   pcbEnclosure,
+  exhaustManifold,
   sheetMetalBracket,
   helicalGears,
   spurGears,

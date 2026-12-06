@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
+  exhaustManifold,
   pcbEnclosure,
   sheetMetalBracket,
   windTunnelSectional,
@@ -12,6 +13,11 @@ import useMediaQuery from "../utils/useMediaQuery";
 
 const HERO_CAD_SHOWCASE = [
   {
+    label: "Simple Exhaust Manifold",
+    subtitle: "4-into-1 CAD Model",
+    image: exhaustManifold,
+  },
+  {
     label: "PCB Enclosure (DfAM)",
     subtitle: "3D-Printed CAD Model",
     image: pcbEnclosure,
@@ -20,11 +26,6 @@ const HERO_CAD_SHOWCASE = [
     label: "Wind Tunnel Section",
     subtitle: "Fluid Systems Assembly",
     image: windTunnelSectional,
-  },
-  {
-    label: "Sheet-Metal Bracket",
-    subtitle: "Flanged & Ribbed Part",
-    image: sheetMetalBracket,
   },
 ];
 

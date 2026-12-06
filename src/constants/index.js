@@ -5,6 +5,7 @@ import {
   concepts,
   cotterJoint,
   designs,
+  exhaustManifold,
   helicalGears,
   ideas,
   knuckleJoint,
@@ -161,6 +162,32 @@ export const projectCategories = [
 ];
 
 export const projects = [
+  {
+    id: "simple-exhaust-manifold",
+    name: "Simple Exhaust Manifold",
+    category: "CAD & Assemblies",
+    featured: false,
+    status: "CAD Design",
+    image: exhaustManifold,
+    gallery: [exhaustManifold],
+    shortOverview:
+      "4-into-1 tubular exhaust manifold CAD model with individual cylinder mounting flanges, bolt holes, and a merged collector flange.",
+    objective:
+      "Model a 4-runner exhaust manifold in CAD with smooth runner transitions converging into a single outlet flange.",
+    contribution:
+      "Modelled the four primary runners, individual 2-bolt cylinder head flanges, collector junction, and outlet flange.",
+    process:
+      "Constructed swept tubular runners from four angled mounting flanges into a unified collector outlet with a square bolted flange.",
+    concepts: [
+      "Exhaust Flow & Collector Geometry",
+      "Multi-Flange Mounting Layout",
+      "Swept Tubular CAD Modelling",
+      "3D Assembly & Sectioning",
+    ],
+    results:
+      "Completed 3D CAD model and project files.",
+    tags: ["CAD", "Exhaust Manifold", "Tubular Design", "Mechanical Design"],
+  },
   {
     id: "campus-iaq-monitoring",
     name: "Air Quality Monitoring & Analysis Within the Campus",
@@ -543,6 +570,8 @@ export const featuredProjects = projects.filter((p) =>
 );
 
 export const CAD_ONEDRIVE_LINKS = {
+  "simple-exhaust-manifold":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgA5wbxtfMxrRJbfDUk1G-b_AaOHy0Sn_YFxx6jkipPaGb4?e=Ho0GGX",
   "pcb-enclosure-dfam":
     "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgBNsCPIPR7ESJADXZH-jzVqAQPbgrXtCgPHzeJwD3V5D-Y?e=ZkGv54",
   "helical-gear-assembly":
@@ -566,6 +595,7 @@ export const CAD_ONEDRIVE_LINKS = {
 };
 
 const CAD_DISPLAY_ORDER = [
+  { id: "simple-exhaust-manifold", title: "Simple Exhaust Manifold" },
   { id: "pcb-enclosure-dfam", title: "3D-Printed PCB Enclosure" },
   { id: "helical-gear-assembly", title: "Assembly of Helical Gears" },
   { id: "spur-gear-train", title: "Spur Gear" },

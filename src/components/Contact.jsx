@@ -1,4 +1,3 @@
-import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import React, { useRef, useState } from "react";
 import { profile } from "../constants";
@@ -19,6 +18,7 @@ const Contact = () => {
 
   const [loading, setLoading] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [statusMessage, setStatusMessage] = useState(null);
   const [toast, setToast] = useState({
     open: false,
     message: "",
@@ -54,58 +54,63 @@ const Contact = () => {
 
     if (!name || !email || !message || !isValidEmail) {
       play("notification");
+      const msg =
+        !isValidEmail && email
+          ? "Please enter a valid email address."
+          : "Please fill in all fields before submitting.";
+      setStatusMessage({ type: "error", text: msg });
       setToast({
         open: true,
-        message:
-          !isValidEmail && email
-            ? "Please enter a valid email address."
-            : "Please fill in all fields before submitting.",
+        message: msg,
         type: "error",
       });
       return;
     }
 
     setLoading(true);
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-    if (!serviceId || !templateId || !publicKey) {
-      // Fallback: open pre-filled email client so the contact form is always functional
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\n${message}`
-      );
-      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-      setLoading(false);
-      setForm({ name: "", email: "", message: "" });
-      setToast({
-        open: true,
-        message: `Opening your email client to send directly to ${profile.email}.`,
-        type: "success",
-      });
-      return;
-    }
+    setStatusMessage(null);
 
     try {
-      await emailjs.send(
-        serviceId,
-        templateId,
-        { name, email, message },
-        publicKey
-      );
-      setForm({ name: "", email: "", message: "" });
-      play("success");
-      setToast({
-        open: true,
-        message: "Message sent successfully. Thanks for reaching out.",
-        type: "success",
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "69f0aff0-0e65-4cfd-bbac-7e825400268f",
+          name,
+          email,
+          message,
+        }),
       });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setForm({ name: "", email: "", message: "" });
+        play("success");
+        setStatusMessage({
+          type: "success",
+          text: "Message sent successfully!",
+        });
+        setToast({
+          open: true,
+          message: "Message sent successfully!",
+          type: "success",
+        });
+      } else {
+        throw new Error(result.message || "Submission failed");
+      }
     } catch {
       play("error");
+      setStatusMessage({
+        type: "error",
+        text: "Something went wrong. Please try again.",
+      });
       setToast({
         open: true,
-        message: `Unable to send right now. Please email ${profile.email} directly.`,
+        message: "Something went wrong. Please try again.",
         type: "error",
       });
     } finally {
@@ -197,6 +202,19 @@ const Contact = () => {
               >
                 {loading ? "Sending..." : "Send Message"}
               </button>
+
+              {statusMessage && (
+                <p
+                  role="status"
+                  className={`text-sm font-medium ${
+                    statusMessage.type === "success"
+                      ? "text-emerald-300"
+                      : "text-rose-400"
+                  }`}
+                >
+                  {statusMessage.text}
+                </p>
+              )}
             </form>
           </motion.div>
 

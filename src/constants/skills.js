@@ -12,6 +12,12 @@ export const skillGroups = [
           "Engineering drawings, orthographic projections, dimensioning, and technical layouts.",
       },
       {
+        name: "SolidWorks",
+        category: "3D CAD & Mechanical Design",
+        description:
+          "Parametric part modelling, multi-component assemblies, sheet-metal design, and engineering drawings.",
+      },
+      {
         name: "Fusion 360",
         category: "Parametric 3D CAD & DfAM",
         description:

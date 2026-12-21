@@ -121,7 +121,7 @@ const Hero = () => {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5 text-xs text-slate-300">
-              {["AutoCAD", "Fusion 360", "Solid Edge", "ANSYS", "3D Printing / DfAM"].map(
+              {["AutoCAD", "SolidWorks", "Fusion 360", "Solid Edge", "ANSYS", "3D Printing / DfAM"].map(
                 (tool) => (
                   <span
                     key={tool}

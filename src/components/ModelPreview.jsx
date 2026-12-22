@@ -34,7 +34,7 @@ export default function ModelPreview({ project, onFallback }) {
       {state === "loading" && <span role="status">Loading model…</span>}
       {state === "failed" && (
         <button className="text-orange-300" onClick={onFallback}>
-          3D unavailable · View original render
+          3D unavailable · View original image
         </button>
       )}
       {state === "ready" && <>

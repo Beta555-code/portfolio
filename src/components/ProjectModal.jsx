@@ -21,7 +21,8 @@ const ProjectModal = ({
   previewReady = false,
 }) => {
   const [selection, setSelection] = useState(null);
-  const view = selection?.id === project?.id ? selection?.view : "Render";
+  const defaultView = project?.model ? "3D model" : "Image";
+  const view = selection?.id === project?.id ? selection?.view : defaultView;
   const choose = view => setSelection({ id: project.id, view });
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const projectKey = project?.id ?? project?.name ?? "";
@@ -119,7 +120,7 @@ const ProjectModal = ({
 
             {/* Gallery / Visual */}
             {project.video && <div className="cad-switch" role="group" aria-label="Preview type">
-              {["Render", "Video", ...(project.model ? ["3D model"] : []),
+              {[...(project.model ? ["3D model"] : []), "Video", "Image",
                 ...(project.id === "spur-gear-train" ? ["Gear demo"] : [])].map(option =>
                 <button key={option} aria-pressed={view === option} onClick={() => choose(option)}>
                   {option}
@@ -129,9 +130,9 @@ const ProjectModal = ({
             {view === "Video" && project.video ? (
               <video className="cad-video" src={project.video} controls autoPlay muted playsInline loop
                 aria-label={project.name + " CAD video"} poster={project.image}
-                onError={() => choose("Render")} />
+                onError={() => choose("Image")} />
             ) : view === "3D model" && project.model ? (
-              <ModelPreview project={project} onFallback={() => choose("Render")} />
+              <ModelPreview project={project} onFallback={() => choose("Image")} />
             ) : view === "Gear demo" ? <div className="demo"><Drive /></div> : (
             <div className="relative w-full h-[320px] sm:h-[440px] bg-[#171816] border-b border-white/10">
               {currentImage ? (

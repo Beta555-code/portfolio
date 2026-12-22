@@ -1,3 +1,5 @@
+import Drive from "./Drive";
+import Inspector from "./Inspector";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -17,6 +19,7 @@ const ProjectModal = ({
   onNavigate,
   previewReady = false,
 }) => {
+  const [demo, setDemo] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const projectKey = project?.id ?? project?.name ?? "";
   const images = useMemo(() => getProjectImages(project), [project]);
@@ -24,6 +27,7 @@ const ProjectModal = ({
     images.length > 0 ? Math.min(currentImageIndex, images.length - 1) : 0;
 
   useEffect(() => {
+    setDemo(false);
     setCurrentImageIndex(0);
   }, [projectKey]);
 
@@ -39,10 +43,11 @@ const ProjectModal = ({
   useEffect(() => {
     if (!isOpen || !project) return;
 
-    const originalStyle = window.getComputedStyle(document.body).overflow;
+    const originalStyle = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e) => {
+      if (document.fullscreenElement) return;
       if (e.key === "Escape") {
         onClose();
         return;
@@ -89,7 +94,7 @@ const ProjectModal = ({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-hidden"
         >
           <motion.div
-            role="dialog"
+            key={projectKey} role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
             initial={{ scale: 0.95, opacity: 0, y: previewReady ? 6 : 12 }}
@@ -101,7 +106,7 @@ const ProjectModal = ({
           >
             <button
               type="button"
-              onClick={onClose}
+              autoFocus onClick={onClose}
               className="absolute top-4 right-4 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/15 transition-colors"
               aria-label="Close project details"
             >
@@ -109,13 +114,12 @@ const ProjectModal = ({
             </button>
 
             {/* Gallery / Visual */}
-            <div className="relative w-full h-[280px] sm:h-[380px] bg-[#070b14] border-b border-white/10">
+            {demo && project.id === "spur-gear-train" ? <div className="demo"><Drive /></div> : (
+            <div className="relative w-full h-[320px] sm:h-[440px] bg-[#070b14] border-b border-white/10">
               {currentImage ? (
-                <img
-                  src={currentImage}
-                  alt={`${project.name} visual ${safeImageIndex + 1}`}
-                  className="w-full h-full object-contain p-4"
-                />
+                <div style={{height: images.length > 1 ? "calc(100% - 64px)" : "100%"}}>
+                  <Inspector key={currentImage} src={currentImage} name={project.name} />
+                </div>
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[radial-gradient(circle_at_30%_30%,rgba(34,211,238,0.18),transparent_45%),linear-gradient(135deg,#0d1729,#070b14)]">
                   <span className="rounded-full border border-cyan-400/35 bg-cyan-400/10 px-3 py-1 text-xs font-mono uppercase tracking-[0.18em] text-cyan-300">
@@ -174,7 +178,12 @@ const ProjectModal = ({
                   </div>
                 </>
               )}
-            </div>
+            </div>)}
+            {project.id === "spur-gear-train" && (
+              <button className="block mx-auto my-3 text-cyan-300" onClick={() => setDemo(!demo)}>
+                {demo ? "Return to original CAD render" : "Explore a 3D spur gear demonstration"}
+              </button>
+            )}
 
             {/* Content */}
             <div className="p-6 sm:p-8 space-y-6">

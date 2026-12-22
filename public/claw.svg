@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340">
+<defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#1a3448" fill="none"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#p)"/>
+<g stroke="#aed5e9" fill="#102437" stroke-width="4">
+<path d="M110 155H245V225H110Z M330 140H450V240H330Z"/>
+<path d="M40 180H170V200H40Z M390 180H510V200H390Z"/>
+<path stroke="#30cafa" stroke-width="10" d="M170 157V223M390 142V238M245 190H330"/>
+<path fill="#24befa" opacity=".4" stroke="none" d="M175 157H242V223H175ZM333 142H385V238H333Z"/>
+<g id="arm"><path d="M505 190L552 120" stroke-width="12"/><path d="M540 123L592 78H670L633 145L643 99H600L555 140Z"/><circle cx="575" cy="108" r="9"/><circle cx="552" cy="121" r="7"/></g>
+<use href="#arm" transform="translate(0 380) scale(1 -1)"/><circle cx="505" cy="190" r="10"/>
+</g><g font-family="monospace" font-size="16" fill="#6bdfff"><text x="38" y="40">HYDRAULIC CLAW / CONCEPT SCHEMATIC</text><text x="78" y="283">Input piston</text><text x="315" y="283">Actuator</text><text x="210" y="128">Fluid line</text></g></svg>

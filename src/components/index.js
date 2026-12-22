@@ -1,4 +1,3 @@
-import { StarsCanvas } from "./canvas";
 import Hero from "./Hero";
 import Navbar from "./Navbar";
 import About from "./About";
@@ -9,7 +8,6 @@ import Leadership from "./Leadership";
 import Achievement from "./Achievement";
 import Contact from "./Contact";
 import Footer from "./Footer";
-import Preloader from "./preloader";
 
 export {
   Hero,
@@ -22,6 +20,4 @@ export {
   Achievement,
   Contact,
   Footer,
-  StarsCanvas,
-  Preloader,
 };

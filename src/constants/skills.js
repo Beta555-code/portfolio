@@ -2,7 +2,7 @@ export const skillGroups = [
   {
     id: "design",
     title: "Design & Modelling",
-    subtitle: "3D CAD, assemblies, sheet metal, and drafting",
+    subtitle: "CAD modelling, GD&T, sheet metal and engineering drawing",
     accent: "#22d3ee",
     skills: [
       {
@@ -34,7 +34,7 @@ export const skillGroups = [
   {
     id: "analysis",
     title: "Analysis & Simulation",
-    subtitle: "Engineering evaluation, data processing, and modelling",
+    subtitle: "FEA, CFD, meshing and experimental data analysis",
     accent: "#34d399",
     skills: [
       {
@@ -50,6 +50,24 @@ export const skillGroups = [
           "Processing experimental datasets, plotting Li-ion discharge curves, and tracking degradation trends.",
       },
     ],
+  },
+  {
+    id: "automation",
+    title: "Automation",
+    subtitle: "Areas of study in control and robotics",
+    accent: "#51d3ff",
+    skills: [
+      { name: "PLC", category: "Machine control", description: "Sequencing actuator movements from sensor inputs and interlocks." },
+      { name: "SCADA & HMI", category: "Operator interfaces", description: "Displaying process variables, trends and equipment alarms." },
+      { name: "Industrial Robotics", category: "Motion", description: "Studying joint movement, gripper design and work envelopes." },
+    ],
+  },
+  {
+    id: "programming",
+    title: "Programming",
+    subtitle: "Engineering computation",
+    accent: "#51d3ff",
+    skills: [{name:"Python", category:"Learning focus", description:"Working with tabular measurements and automating repeated calculations."}],
   },
   {
     id: "strengths",

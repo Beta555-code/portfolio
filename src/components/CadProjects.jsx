@@ -12,7 +12,7 @@ const CadProjects = () => {
   const [currentProjectIndex, setCurrentProjectIndex] = useState(-1);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({top:0, behavior:"instant"});
   }, []);
 
   const handleOpenModal = (project) => {
@@ -52,27 +52,28 @@ const CadProjects = () => {
         <div className="mt-6 pb-8 border-b border-white/10">
           <h1 className={styles.sectionHeadText}>CAD Projects</h1>
           <p className="mt-2 text-base sm:text-lg text-slate-300">
-            Mechanical design, CAD modelling, and engineering components.
+            {cadProjects.length} designs · Inspect each render or open the original CAD files.
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {cadProjects.map((project) => (
+          {cadProjects.map((project, index) => (
             <div
               key={project.id}
               onClick={() => handleOpenModal(project)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) return;
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
                   handleOpenModal(project);
                 }
               }}
-              className="group flex flex-col rounded-2xl overflow-hidden cursor-pointer bg-[#0b1322] border border-white/10 hover:border-cyan-400/50 transition-colors duration-200"
+              className="project-card group flex flex-col rounded-2xl overflow-hidden cursor-pointer bg-[#0b1322] border border-white/10 hover:border-cyan-400/50 transition-colors duration-200"
             >
               <div className="relative w-full h-64 sm:h-72 bg-[#070b14] border-b border-white/10 overflow-hidden">
-                <img
+                <span className="plate">FIG. {String(index+1).padStart(2,"0")}</span><img
                   src={project.image}
                   alt={project.name}
                   loading="lazy"
@@ -89,13 +90,13 @@ const CadProjects = () => {
                     {project.shortOverview}
                   </p>
                   <p className="mt-2 text-xs font-mono text-slate-400">
-                    3D CAD · STEP
+                    {project.tags.slice(0, 2).join(" · ")}
                   </p>
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-4">
                   <span className="text-xs font-semibold text-cyan-300">
-                    View Project →
+                    View Details →
                   </span>
                   <a
                     href={project.filesUrl}

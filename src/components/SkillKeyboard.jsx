@@ -1,3 +1,5 @@
+import { FiBox, FiCpu, FiActivity, FiCode, FiUsers } from "react-icons/fi";
+const icons = { design: FiBox, analysis: FiActivity, automation: FiCpu, programming: FiCode, strengths: FiUsers };
 import { motion } from "framer-motion";
 import React, { useState } from "react";
 import { skillGroups } from "../constants/skills";
@@ -74,7 +76,7 @@ const SkillKeyboard = () => {
                   backgroundColor: `${group.accent}15`,
                 }}
               >
-                {group.skills.length} competencies
+                {React.createElement(icons[group.id], {size: 24})}
               </span>
             </div>
 
@@ -82,7 +84,7 @@ const SkillKeyboard = () => {
               {group.skills.map((item) => (
                 <div
                   key={item.name}
-                  className="rounded-xl border border-white/10 bg-[#070b14]/80 p-4 hover:border-cyan-400/40 transition-colors"
+                  className="competency rounded-xl border border-white/10 bg-[#070b14]/80 p-4 hover:border-cyan-400/40 transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <h4 className="text-base font-bold text-white">

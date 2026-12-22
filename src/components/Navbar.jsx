@@ -34,13 +34,13 @@ const Navbar = () => {
     <header
       className={`z-30 fixed top-0 left-0 w-full transition-colors duration-300 ${
         scrolled
-          ? "backdrop-blur-xl border-b border-cyan-500/15 bg-[#070b14]/90"
-          : "border-b border-transparent bg-[#070b14]/60 backdrop-blur-md"
+          ? "backdrop-blur-xl border-b border-cyan-500/15 bg-[#080d12]/90"
+          : "border-b border-transparent bg-[#080d12]/60 backdrop-blur-md"
       }`}
     >
       <div className="flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 py-3">
         <Link
-          to="/"
+          to="/" onClick={() => window.scrollTo(0,0)}
           className="flex items-center gap-3 group shrink-0"
           aria-label="Satvik Gupta Home"
         >
@@ -94,7 +94,7 @@ const Navbar = () => {
             download="Satvik-Gupta-Resume.pdf"
             className="inline-flex items-center rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-cyan-200 hover:bg-cyan-400 hover:text-slate-950 transition-colors"
           >
-            Resume
+            ↓ Resume
           </a>
 
           <button
@@ -116,7 +116,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden border-b border-cyan-500/20 bg-[#070b14]/98 overflow-hidden"
+            className="lg:hidden border-b border-cyan-500/20 bg-[#080d12]/95 overflow-hidden"
           >
             <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
               {NAV_LINKS.map((link) =>

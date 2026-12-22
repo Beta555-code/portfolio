@@ -309,7 +309,7 @@ export const projects = [
     category: "Flagship Engineering",
     featured: true,
     status: "Completed",
-    image: null,
+    image: "/claw.svg",
     gallery: [],
     shortOverview:
       "Mechanical gripper and articulated arm mechanism designed and fabricated using Pascal's law hydraulic actuation.",

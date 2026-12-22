@@ -37,7 +37,7 @@ const About = () => {
             Institute of Technology, Pune, my work bridges 3D CAD modelling,
             Design for Additive Manufacturing (DfAM), engineering simulation,
             and hands-on experimental systems—from campus indoor air quality
-            monitoring to Li-ion cell life-cycle testing.
+            monitoring to Li-ion cell life-cycle testing. I’m interested in developing mechanical systems in SolidWorks, exploring FEA and CFD for design decisions, and connecting prototypes to industrial automation and robotics.
           </p>
 
           <div className="pt-2">
@@ -56,7 +56,7 @@ const About = () => {
             </div>
           </div>
 
-          <div className="pt-3 space-y-2.5">
+          </motion.div><motion.div variants={fadeIn("left","tween",0.1,0.5)} className="lg:col-span-5 space-y-3">
             {[
               {
                 title: "Simple Exhaust Manifold",
@@ -82,7 +82,7 @@ const About = () => {
                 className="group flex items-center gap-4 rounded-xl border border-cyan-400/25 bg-[#0d1526] p-3.5 hover:border-cyan-400/60 transition-colors"
               >
                 <img
-                  src={item.image}
+                  loading="lazy" src={item.image}
                   alt={item.title}
                   className="h-16 w-20 rounded-lg bg-[#070b14] object-contain p-1 border border-white/10 shrink-0"
                 />
@@ -99,12 +99,11 @@ const About = () => {
                 </div>
               </a>
             ))}
-          </div>
         </motion.div>
 
         <motion.div
           variants={fadeIn("left", "tween", 0.2, 0.8)}
-          className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4"
+          className="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
           {HIGHLIGHTS.map((item) => (
             <div

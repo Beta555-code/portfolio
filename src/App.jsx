@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import {
@@ -10,12 +11,11 @@ import {
   Hero,
   Leadership,
   Navbar,
-  Preloader,
-  StarsCanvas,
+
   Works,
 } from "./components";
 import CadProjects from "./components/CadProjects";
-import ElasticCursor from "./components/ElasticCursor";
+
 import SkillKeyboard from "./components/SkillKeyboard";
 import ReactBitsAudioProvider from "./reactbits/context/ReactBitsAudioProvider";
 import ReactBitsCursorProvider from "./reactbits/context/ReactBitsCursorProvider";
@@ -23,11 +23,10 @@ import ReactBitsCursorProvider from "./reactbits/context/ReactBitsCursorProvider
 const HomePage = () => (
   <div
     className="relative z-0 min-h-screen"
-    style={{ backgroundColor: "#070b14" }}
+    style={{ backgroundColor: "#080d12" }}
   >
     <Navbar />
     <Hero />
-    <StarsCanvas />
     <About />
     <SkillKeyboard />
     <Works />
@@ -44,15 +43,14 @@ const App = () => {
   return (
     <ReactBitsCursorProvider>
       <ReactBitsAudioProvider>
-        <Preloader>
+        <MotionConfig reducedMotion="user">
           <BrowserRouter>
-            <ElasticCursor />
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/cad-projects" element={<CadProjects />} />
             </Routes>
           </BrowserRouter>
-        </Preloader>
+        </MotionConfig>
       </ReactBitsAudioProvider>
     </ReactBitsCursorProvider>
   );

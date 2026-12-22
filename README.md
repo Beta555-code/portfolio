@@ -28,3 +28,8 @@ npm run preview
 - **Email:** satvikgupta679@gmail.com
 - **LinkedIn:** https://linkedin.com/in/satvik-gupta-515aa3299
 - **Location:** Pune, Maharashtra, India
+
+
+## Contact form configuration
+
+Set `VITE_WEB3FORMS_ACCESS_KEY` in the hosting project’s build environment and rebuild. For development use an ignored `.env.local`. This value is visible to visitors in the browser bundle. Use only a Web3Forms public submission key. Without it, the form prepares an email draft for the visitor to send.

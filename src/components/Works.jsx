@@ -17,7 +17,7 @@ const FeaturedProjectCard = ({ project, onOpenModal }) => {
           onOpenModal(project);
         }
       }}
-      className="group flex flex-col rounded-2xl overflow-hidden cursor-pointer bg-[#0b1322] border border-white/10 hover:border-cyan-400/50 transition-colors duration-200"
+      className="project-card group flex flex-col rounded-2xl overflow-hidden cursor-pointer bg-[#0b1322] border border-white/10 hover:border-cyan-400/50 transition-colors duration-200"
     >
       <div className="relative w-full h-56 bg-[#070b14] border-b border-white/10 overflow-hidden">
         {project.image ? (
@@ -95,10 +95,10 @@ const Works = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-300">
-              Selected Engineering Work
+              Selected work
             </p>
             <h2 className={styles.sectionHeadText}>
-              Featured Engineering Projects.
+              Engineering projects
             </h2>
           </div>
 

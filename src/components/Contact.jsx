@@ -8,6 +8,8 @@ import { styles } from "../styles";
 import { slideIn } from "../utils/motion";
 import Toast from "./ui/toast";
 
+const formKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
 const Contact = () => {
   const formRef = useRef();
   const [form, setForm] = useState({
@@ -67,18 +69,25 @@ const Contact = () => {
       return;
     }
 
+    if (!formKey) {
+      const body = encodeURIComponent(message + "\n\n" + name + "\n" + email);
+      window.location.href = "mailto:" + profile.email + "?subject=Portfolio%20inquiry&body=" + body;
+      setStatusMessage({ type: "info", text: "Send the draft in your email app, or email " + profile.email + " directly." });
+      return;
+    }
     setLoading(true);
     setStatusMessage(null);
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
+        signal: AbortSignal.timeout(15000),
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "69f0aff0-0e65-4cfd-bbac-7e825400268f",
+          access_key: formKey,
           name,
           email,
           message,
@@ -106,7 +115,7 @@ const Contact = () => {
       play("error");
       setStatusMessage({
         type: "error",
-        text: "Something went wrong. Please try again.",
+        text: "Could not send. Try again or use the email link below.",
       });
       setToast({
         open: true,
@@ -200,14 +209,14 @@ const Contact = () => {
                 style={magneticStyle}
                 className="w-fit rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-7 py-3 text-sm font-bold text-slate-950 shadow-lg hover:brightness-110 transition-all disabled:opacity-60"
               >
-                {loading ? "Sending..." : "Send Message"}
+                {loading ? "Sending..." : formKey ? "Send Message" : "Open Email Draft"}
               </button>
 
               {statusMessage && (
                 <p
                   role="status"
                   className={`text-sm font-medium ${
-                    statusMessage.type === "success"
+                    statusMessage.type !== "error"
                       ? "text-emerald-300"
                       : "text-rose-400"
                   }`}

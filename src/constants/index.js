@@ -1,3 +1,5 @@
+import spoon from "../assets/project/cad/spoon.webp";
+import spoonProfile from "../assets/project/cad/spoon-profile.webp";
 import {
   aqiIndoor,
   aqiOutdoor,
@@ -167,6 +169,26 @@ export const projectCategories = [
 ];
 
 export const projects = [
+  {
+    id: "spoon",
+    name: "Spoon",
+    category: "CAD & Assemblies",
+    featured: false,
+    status: "CAD Design",
+    image: spoon,
+    gallery: [spoon, spoonProfile],
+    shortOverview:
+      "I used surface tools in SolidWorks to shape the spoon’s curved bowl and blend it into the handle.",
+    objective:
+      "Create a shallow bowl with a smooth transition through the narrow neck to the flatter handle.",
+    contribution:
+      "I modelled the bowl, neck and handle in SolidWorks.",
+    process:
+      "I used surface modelling to control the curvature of the bowl and the changing profile along the handle.",
+    concepts: ["Surface Modelling", "Curvature", "Profile Transitions"],
+    results: "Completed spoon model shown in perspective and side views.",
+    tags: ["SolidWorks", "Surface Modelling"],
+  },
   {
     id: "simple-exhaust-manifold",
     name: "Simple Exhaust Manifold",
@@ -572,30 +594,33 @@ export const featuredProjects = projects.filter((p) =>
 
 export const CAD_ONEDRIVE_LINKS = {
   "simple-exhaust-manifold":
-    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgA5wbxtfMxrRJbfDUk1G-b_AaOHy0Sn_YFxx6jkipPaGb4?e=Ho0GGX",
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgA5wbxtfMxrRJbfDUk1G-b_AeVNdnjn_9YOuhm4IMi4fu0?e=fNzN1F",
   "pcb-enclosure-dfam":
-    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgBNsCPIPR7ESJADXZH-jzVqAQPbgrXtCgPHzeJwD3V5D-Y?e=ZkGv54",
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgBNsCPIPR7ESJADXZH-jzVqASXFKKTaiSOPKsMqsVBYVV8?e=WLGrHy",
   "helical-gear-assembly":
-    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgD0SOTfUSDKTLaExccOtqF3AbAJXRFgEB6Q-oh1yrxu2GE?e=xlofwu",
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgD0SOTfUSDKTLaExccOtqF3AfxZClKKJVsmdsWfB4XyqQA?e=OxfYGj",
   "spur-gear-train":
-    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgB1qqB4N-L8SpTbyGFffGYAAcFzN0lg1EQwNDY0n1Rx86U?e=dl7XOV",
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgD0SOTfUSDKTLaExccOtqF3AfxZClKKJVsmdsWfB4XyqQA?e=OxfYGj",
   "wind-tunnel-assembly":
-    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgDTcATTF-6ATpEigRCqnBEZAZQMJZsM5SnltysZzpQHBr4?e=dtmDl1",
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgDTcATTF-6ATpEigRCqnBEZAdHgDAYrkJfUPNM1iOs9FqA?e=mcFtWb",
   "ball-bearing-assembly":
-    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgBFsTH-mz0xRojtDAYNJVr-ATXWwglLg-s03lBGoOYTtYs?e=s37xc0",
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgBFsTH-mz0xRojtDAYNJVr-ASH4u7J3wpYzMFHkHC0ex6c?e=KaTg1u",
   "sheet-metal-bracket":
-    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgA3jxzZEVyOQq_JqhEpkPVZAct-DJWNn4j9MXwZPM7qAA4?e=Z8AZ8Z",
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgA3jxzZEVyOQq_JqhEpkPVZAQuTJtmI7-cp-gpoMvXOB-k?e=kBLG20",
   "cell-keeping-box":
-    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgAY2LiALO0fQaPKFTz6UsaOAagsuiP0jnbUm8EYcufajR0?e=PHqWaQ",
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgAY2LiALO0fQaPKFTz6UsaOAeVfTA_I4jimr_WhM4F693o?e=xei58K",
   "cotter-joint-assembly":
-    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgACFXOpHPKqTJhM510QuTRgAUcbiruQkemp0T9LHzLKXhw?e=D5oChV",
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgACFXOpHPKqTJhM510QuTRgASLdKUvaOLO5IkcJpEBKmzE?e=6nEKSy",
   "knuckle-joint-assembly":
-    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgBiZNS1U1ikTJWvVD8bKzfoASatxhFyIgLt6SmZj_Bbkos?e=jjGrBZ",
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgBiZNS1U1ikTJWvVD8bKzfoASnkdZqip9MvVCMc3RWcexg?e=k2ZTEG",
   "psu-sheet-metal-casing":
     "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgAWqgIRvyCwToIEcZPSbbZ4AdKBe_hPh99xn-4HTKWv_04?e=jxMfdO",
+  "spoon":
+    "https://1drv.ms/f/c/b79b6a5ec2c91c8a/IgC08xSwdVRwT6SB07rFN3wxAVz1cBEnWD6gSR0KLmSkz30?e=yXq3zU",
 };
 
 const CAD_DISPLAY_ORDER = [
+  { id: "spoon", title: "Spoon" },
   { id: "simple-exhaust-manifold", title: "Simple Exhaust Manifold" },
   { id: "psu-sheet-metal-casing", title: "Outer Sheet Metal for Power Supply" },
   { id: "pcb-enclosure-dfam", title: "3D-Printed PCB Enclosure" },

@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import { skillGroups } from "../constants/skills";
 import { SectionWrapper } from "../hoc";
 import { styles } from "../styles";
-import { fadeIn, textVariant } from "../utils/motion";
+import { textVariant } from "../utils/motion";
 
 const SkillKeyboard = () => {
   const [activeGroup, setActiveGroup] = useState("all");
@@ -21,9 +21,10 @@ const SkillKeyboard = () => {
         <h2 className={styles.sectionHeadText}>Skills</h2>
       </motion.div>
 
-      <div className="skill-tabs mt-6 flex flex-wrap gap-2.5">
+      <div className="skill-tabs mt-6 flex flex-wrap gap-2.5" role="group" aria-label="Filter skills">
         <button
           type="button"
+          aria-pressed={activeGroup === "all"}
           onClick={() => setActiveGroup("all")}
           className={`rounded border px-4 py-2 text-xs font-semibold tracking-normal transition-colors ${
             activeGroup === "all"
@@ -37,6 +38,7 @@ const SkillKeyboard = () => {
           <button
             key={group.id}
             type="button"
+            aria-pressed={activeGroup === group.id}
             onClick={() => setActiveGroup(group.id)}
             className={`rounded border px-4 py-2 text-xs font-semibold tracking-normal transition-colors ${
               activeGroup === group.id
@@ -49,11 +51,10 @@ const SkillKeyboard = () => {
         ))}
       </div>
 
-      <div className="skill-list mt-8 space-y-8">
-        {visibleGroups.map((group, groupIdx) => (
-          <motion.div
+      <div className="skill-list mt-8 space-y-8" aria-live="polite">
+        {visibleGroups.map((group) => (
+          <div
             key={group.id}
-            variants={fadeIn("up", "tween", groupIdx * 0.1, 0.5)}
             className="rounded-md border border-white/10 bg-[#20211e]/85 p-5 sm:p-6"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/10">
@@ -100,7 +101,7 @@ const SkillKeyboard = () => {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </>

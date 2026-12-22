@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import React from "react";
+import Enclosure from "./Enclosure";
 import { experiences } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { styles } from "../styles";
@@ -55,6 +56,7 @@ const Experience = () => {
                 </span>
               ))}
             </div>
+            {exp.prototype === "pcb-enclosure" && <Enclosure />}
           </motion.div>
         ))}
       </div>

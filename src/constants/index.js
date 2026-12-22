@@ -78,11 +78,12 @@ export const experiences = [
   {
     role: "Engineering Intern",
     company: "FountLab Solutions Pvt. Ltd.",
+    prototype: "pcb-enclosure",
     period: "December 2025 – January 2026",
     location: "Pune, Maharashtra, India",
     highlights: [
-      "Assisted in pre-sales technical discussions with prospective clients, translating functional requirements into clear engineering possibilities.",
-      "Prepared and refined CAD designs for 3D printing to produce physical prototypes with clean printability and assembly fit.",
+      "I joined pre-sales discussions to understand what clients needed and explore design options.",
+      "I refined CAD models for 3D printing, focusing on how the parts would fit together once printed.",
     ],
     tags: ["3D Printing", "CAD Refinement", "Prototyping", "Client Communication"],
   },

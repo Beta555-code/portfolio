@@ -12,6 +12,8 @@ const horizontal = [upright, upright, 0, "YXZ"];
 const isometric = [0.8, 0.95, 1.15];
 const gearView = { rotation: horizontal, eye: [0.75, 1.15, 1.1], distance: 3 };
 const views = {
+  "prototype-mount": { rotation: [upright, 0, 0], eye: [0.28, 0.46, 1], prototype: true },
+  "prototype-base": { rotation: [-upright, 0, 0], eye: [-0.33, 1.25, 1], prototype: true },
   "psu-sheet-metal-casing": { rotation: horizontal, eye: [0.6, 0.7, 1.2] },
   "cotter-joint-assembly": { rotation: horizontal, eye: [0, 0.45, 1] },
   "knuckle-joint-assembly": { rotation: horizontal, eye: [0, 0.55, 1] },
@@ -39,15 +41,24 @@ export async function openModel(host, url, signal, fail, projectId, card = false
   if (view) group.rotation.set(...view.rotation);
   group.add(model);
   group.scale.setScalar(1 / radius);
-  scene.add(group, new THREE.HemisphereLight(0xeaf5ff, 0x95b0d4, .68));
+  scene.add(group, new THREE.HemisphereLight(0xeaf5ff, 0x95b0d4, view?.prototype ? .39 : .68));
   for (const [x, y, z, color] of [[3, 5, 4, 0xffffff], [-4, 1, -3, 0x89e3ff], [0, -4, 1, 0xb6cdff]]) {
-    const light = new THREE.DirectionalLight(color, 1.25);
+    const light = new THREE.DirectionalLight(color, view?.prototype ? .74 : 1.25);
     light.position.set(x, y, z);
     scene.add(light);
   }
 
   // Keep the original assembled coordinates and separate components radially.
   const parts = model.children.map((mesh, i) => {
+    if (view?.prototype) {
+      const edges = new THREE.EdgesGeometry(mesh.geometry, 35);
+      mesh.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({
+        color: 0x504737, transparent: true, opacity: .32,
+      })));
+      // Lift the mounting plate and connector, and slide the end plate off the shell.
+      const lift = i === 2 ? 16 : i === 3 ? 31 : i === 8 ? -23 : 0;
+      return { mesh, start: mesh.position.clone(), delta: new THREE.Vector3(0, 0, lift) };
+    }
     const offset = mesh.geometry.boundingBox.getCenter(new THREE.Vector3()).sub(sphere.center);
     if (offset.length() < radius * .03) offset.set(0, i % 2 ? -1 : 1, 0);
     return { mesh, start: mesh.position.clone(), delta: offset.normalize().multiplyScalar(radius * .55) };
@@ -101,6 +112,7 @@ export async function openModel(host, url, signal, fail, projectId, card = false
   }
   function explode(amount) {
     parts.forEach(({ mesh, start, delta }) => mesh.position.copy(start).addScaledVector(delta, amount));
+    if (view?.prototype) group.scale.setScalar(1 / (radius * (1 + .52 * amount)));
     draw();
   }
   function reset() {

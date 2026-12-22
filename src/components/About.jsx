@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
-import React from "react";
-import { exhaustManifold, pcbEnclosure, psuCasing } from "../assets";
-import { CAD_ONEDRIVE_LINKS } from "../constants";
+import React, { useState } from "react";
+import { cadProjects } from "../constants";
+import CardModel from "./CardModel";
+import ProjectModal from "./ProjectModal";
+import printedModel from "../assets/project/printed-enclosure.glb?url";
+import printedPhoto from "../assets/project/enclosure-mount.png";
 import { relevantCoursework } from "../constants/skills";
 import { SectionWrapper } from "../hoc";
 import { styles } from "../styles";
@@ -14,7 +17,14 @@ const HIGHLIGHTS = [
   { label: "Target Role", value: "Mechanical Design / Analysis Intern" },
 ];
 
+const featured = ["simple-exhaust-manifold", "psu-sheet-metal-casing", "pcb-enclosure-dfam"].map(id => {
+  const project = cadProjects.find(item => item.id === id);
+  if (id !== "pcb-enclosure-dfam") return project;
+  return { ...project, id: "prototype-mount", model: printedModel, image: printedPhoto, gallery: [printedPhoto] };
+});
+
 const About = () => {
+  const [selected, setSelected] = useState(null);
   return (
     <>
       <motion.div variants={textVariant()}>
@@ -55,46 +65,25 @@ const About = () => {
 
         </motion.div>
         <motion.div variants={fadeIn("left","tween",0.1,0.5)} className="lg:col-span-5 space-y-3">
-            {[
-              {
-                title: "Simple Exhaust Manifold",
-                image: exhaustManifold,
-                href: CAD_ONEDRIVE_LINKS["simple-exhaust-manifold"],
-              },
-              {
-                title: "Outer Sheet Metal for Power Supply",
-                image: psuCasing,
-                href: CAD_ONEDRIVE_LINKS["psu-sheet-metal-casing"],
-              },
-              {
-                title: "3D-Printed PCB Enclosure",
-                image: pcbEnclosure,
-                href: CAD_ONEDRIVE_LINKS["pcb-enclosure-dfam"],
-              },
-            ].map((item) => (
-              <a
-                key={item.title}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-md border border-orange-400/25 bg-[#20211e] p-3.5 hover:border-orange-400/60 transition-colors"
-              >
-                <img
-                  loading="lazy" src={item.image}
-                  alt={item.title}
-                  className="h-16 w-20 rounded bg-[#171816] object-contain p-1 border border-white/10 shrink-0"
-                />
-                <div className="min-w-0 flex-1">
-
-                  <p className="text-sm font-bold text-white group-hover:text-orange-200 transition-colors">
-                    {item.title}
-                  </p>
-                  <p className="text-xs text-stone-400">
-                    Files on OneDrive ↗
-                  </p>
+          {featured.map(project => (
+            <div key={project.id} className="flex items-center gap-4 border-t border-white/15 pt-3">
+              <button className="w-1/3 max-w-[148px] shrink-0 rounded bg-[#232522] overflow-hidden"
+                aria-label={`Open 3D model of ${project.name}`} onClick={() => setSelected(project)}>
+                <CardModel project={project} />
+              </button>
+              <div>
+                <button className="text-left text-sm font-bold text-white hover:text-orange-200"
+                  onClick={() => setSelected(project)}>{project.name}</button>
+                <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1 text-xs">
+                  <button className="text-orange-300 hover:underline" onClick={() => setSelected(project)}>
+                    View 3D
+                  </button>
+                  <a href={project.filesUrl} target="_blank" rel="noopener noreferrer"
+                    className="text-stone-400 hover:text-white">Files on OneDrive ↗</a>
                 </div>
-              </a>
-            ))}
+              </div>
+            </div>
+          ))}
         </motion.div>
 
         <motion.div
@@ -116,6 +105,7 @@ const About = () => {
           ))}
         </motion.div>
       </div>
+      <ProjectModal project={selected} isOpen={!!selected} onClose={() => setSelected(null)} />
     </>
   );
 };

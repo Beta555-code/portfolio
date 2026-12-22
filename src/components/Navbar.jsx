@@ -82,7 +82,7 @@ const Navbar = () => {
             download="Satvik-Gupta-Resume.pdf"
             className="nav-download"
           >
-            Resume
+            ↓ Resume
           </a>
 
           <button

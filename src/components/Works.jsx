@@ -93,11 +93,7 @@ const Works = () => {
     <>
       <div>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <h2 className={styles.sectionHeadText}>
-              Selected work
-            </h2>
-          </div>
+          <h2 className={styles.sectionHeadText}>Engineering <em>projects</em></h2>
 
           <Link
             to="/cad-projects"
@@ -107,7 +103,7 @@ const Works = () => {
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
           {featuredProjects.map((project) => (
             <FeaturedProjectCard
               key={project.id}

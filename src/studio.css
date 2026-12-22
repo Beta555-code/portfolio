@@ -74,6 +74,8 @@ figcaption button[aria-pressed=true] { color: var(--brass); background: #ffffff0
 .tools button:hover { background: #ffffff12; }
 .section-title { font: 400 clamp(38px,4.5vw,62px)/1.1 var(--book); letter-spacing: -.045em; color: var(--paper); }
 main .section-title { font-size: clamp(48px,6vw,80px); }
+section:has(> #projects) { padding-top: clamp(24px, 3vw, 40px); }
+#projects.hash-span { height: 0; padding: 0; margin: 0; scroll-margin-top: 84px; }
 section:has(> .hash-span) + section { border-top: 1px solid #ffffff12; }
 section:has(> .hash-span) .rounded-md.border:not([role=dialog]):not(.project-card):not(span),
 .skill-list .competency {

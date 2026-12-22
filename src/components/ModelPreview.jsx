@@ -33,7 +33,7 @@ export default function ModelPreview({ project, onFallback }) {
       <div ref={host} className="cad-surface" aria-label={project.name + " interactive model"} />
       {state === "loading" && <span role="status">Loading model…</span>}
       {state === "failed" && (
-        <button className="text-cyan-300" onClick={onFallback}>
+        <button className="text-orange-300" onClick={onFallback}>
           3D unavailable · View original render
         </button>
       )}

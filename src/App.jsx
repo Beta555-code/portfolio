@@ -23,13 +23,13 @@ import ReactBitsCursorProvider from "./reactbits/context/ReactBitsCursorProvider
 const HomePage = () => (
   <div
     className="relative z-0 min-h-screen"
-    style={{ backgroundColor: "#080d12" }}
+    style={{ backgroundColor: "#171816" }}
   >
     <Navbar />
     <Hero />
+    <Works />
     <About />
     <SkillKeyboard />
-    <Works />
     <Experience />
     <Education />
     <Leadership />

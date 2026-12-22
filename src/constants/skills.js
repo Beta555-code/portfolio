@@ -3,7 +3,7 @@ export const skillGroups = [
     id: "design",
     title: "Design & Modelling",
     subtitle: "CAD modelling, GD&T, sheet metal and engineering drawing",
-    accent: "#22d3ee",
+    accent: "#e9b27f",
     skills: [
       {
         name: "AutoCAD",
@@ -35,7 +35,7 @@ export const skillGroups = [
     id: "analysis",
     title: "Analysis & Simulation",
     subtitle: "FEA, CFD, meshing and experimental data analysis",
-    accent: "#34d399",
+    accent: "#e9b27f",
     skills: [
       {
         name: "ANSYS",
@@ -55,7 +55,7 @@ export const skillGroups = [
     id: "automation",
     title: "Automation",
     subtitle: "Areas of study in control and robotics",
-    accent: "#51d3ff",
+    accent: "#e9b27f",
     skills: [
       { name: "PLC", category: "Machine control", description: "Sequencing actuator movements from sensor inputs and interlocks." },
       { name: "SCADA & HMI", category: "Operator interfaces", description: "Displaying process variables, trends and equipment alarms." },
@@ -66,14 +66,14 @@ export const skillGroups = [
     id: "programming",
     title: "Programming",
     subtitle: "Engineering computation",
-    accent: "#51d3ff",
+    accent: "#e9b27f",
     skills: [{name:"Python", category:"Learning focus", description:"Working with tabular measurements and automating repeated calculations."}],
   },
   {
     id: "strengths",
     title: "Core Strengths",
     subtitle: "Engineering collaboration, leadership, and execution",
-    accent: "#60a5fa",
+    accent: "#e9b27f",
     skills: [
       {
         name: "Teamwork",

@@ -106,7 +106,7 @@ const ProjectModal = ({
             exit={{ scale: 0.95, opacity: 0, y: 12 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-[#0c1424] rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cyan-400/20"
+            className="relative bg-[#20211e] rounded-md max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-orange-400/20"
           >
             <button
               type="button"
@@ -133,20 +133,20 @@ const ProjectModal = ({
             ) : view === "3D model" && project.model ? (
               <ModelPreview project={project} onFallback={() => choose("Render")} />
             ) : view === "Gear demo" ? <div className="demo"><Drive /></div> : (
-            <div className="relative w-full h-[320px] sm:h-[440px] bg-[#070b14] border-b border-white/10">
+            <div className="relative w-full h-[320px] sm:h-[440px] bg-[#171816] border-b border-white/10">
               {currentImage ? (
                 <div style={{height: images.length > 1 ? "calc(100% - 64px)" : "100%"}}>
                   <Inspector key={currentImage} src={currentImage} name={project.name} />
                 </div>
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[radial-gradient(circle_at_30%_30%,rgba(34,211,238,0.18),transparent_45%),linear-gradient(135deg,#0d1729,#070b14)]">
-                  <span className="rounded-full border border-cyan-400/35 bg-cyan-400/10 px-3 py-1 text-xs font-mono uppercase tracking-[0.18em] text-cyan-300">
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#20211e]">
+                  <span className="rounded-full border border-orange-400/35 bg-orange-400/10 px-3 py-1 text-xs font-mono tracking-normal text-orange-300">
                     {project.category}
                   </span>
                   <p className="mt-3 text-xl font-bold text-white max-w-md">
                     {project.name}
                   </p>
-                  <p className="mt-2 text-xs text-slate-400">
+                  <p className="mt-2 text-xs text-stone-400">
                     Supporting project photographs / diagrams can be added here
                   </p>
                 </div>
@@ -171,7 +171,7 @@ const ProjectModal = ({
                     ›
                   </button>
 
-                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-black/65 px-2.5 py-1.5 rounded-xl border border-white/10 max-w-[90%] overflow-x-auto">
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-black/65 px-2.5 py-1.5 rounded-md border border-white/10 max-w-[90%] overflow-x-auto">
                     {images.map((img, idx) => (
                       <button
                         key={idx}
@@ -180,9 +180,9 @@ const ProjectModal = ({
                           e.stopPropagation();
                           setCurrentImageIndex(idx);
                         }}
-                        className={`w-12 h-9 rounded-lg overflow-hidden shrink-0 border transition-all ${
+                        className={`w-12 h-9 rounded overflow-hidden shrink-0 border transition-all ${
                           idx === safeImageIndex
-                            ? "border-cyan-400 scale-105"
+                            ? "border-orange-400 scale-105"
                             : "border-white/15 opacity-55 hover:opacity-100"
                         }`}
                       >
@@ -203,10 +203,10 @@ const ProjectModal = ({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-2">
-                    <span className="rounded-md border border-cyan-400/35 bg-cyan-400/10 px-2.5 py-0.5 text-[11px] font-mono uppercase tracking-wider text-cyan-300">
+                    <span className="rounded-md border border-orange-400/35 bg-orange-400/10 px-2.5 py-0.5 text-[11px] font-mono tracking-normal text-orange-300">
                       {project.category}
                     </span>
-                    <span className="rounded-md border border-emerald-400/35 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-mono text-emerald-300">
+                    <span className="rounded-md border border-orange-400/35 bg-orange-400/10 px-2.5 py-0.5 text-[11px] font-mono text-orange-300">
                       {project.status}
                     </span>
                   </div>
@@ -224,18 +224,18 @@ const ProjectModal = ({
                       type="button"
                       disabled={currentIndex <= 0}
                       onClick={() => navigateToProject(currentIndex - 1)}
-                      className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white disabled:opacity-30 hover:border-cyan-400/50"
+                      className="rounded border border-white/15 px-3 py-1.5 text-xs text-white disabled:opacity-30 hover:border-orange-400/50"
                     >
                       ← Prev
                     </button>
-                    <span className="text-xs font-mono text-slate-400">
+                    <span className="text-xs font-mono text-stone-400">
                       {currentIndex + 1}/{projects.length}
                     </span>
                     <button
                       type="button"
                       disabled={currentIndex >= projects.length - 1}
                       onClick={() => navigateToProject(currentIndex + 1)}
-                      className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white disabled:opacity-30 hover:border-cyan-400/50"
+                      className="rounded border border-white/15 px-3 py-1.5 text-xs text-white disabled:opacity-30 hover:border-orange-400/50"
                     >
                       Next →
                     </button>
@@ -243,44 +243,44 @@ const ProjectModal = ({
                 )}
               </div>
 
-              <p className="text-sm sm:text-base leading-relaxed text-slate-300">
+              <p className="text-sm sm:text-base leading-relaxed text-stone-300">
                 {project.shortOverview}
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="rounded-xl border border-white/10 bg-[#070b14]/75 p-4">
-                  <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-cyan-300">
+                <div className="rounded-md border border-white/10 bg-[#171816]/75 p-4">
+                  <h3 className="text-xs font-mono tracking-normal text-orange-300">
                     Objective / Problem Statement
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-stone-300">
                     {project.objective}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-white/10 bg-[#070b14]/75 p-4">
-                  <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-emerald-300">
+                <div className="rounded-md border border-white/10 bg-[#171816]/75 p-4">
+                  <h3 className="text-xs font-mono tracking-normal text-orange-300">
                     My Contribution
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-stone-300">
                     {project.contribution}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-white/10 bg-[#070b14]/75 p-4 md:col-span-2">
-                  <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-cyan-300">
+                <div className="rounded-md border border-white/10 bg-[#171816]/75 p-4 md:col-span-2">
+                  <h3 className="text-xs font-mono tracking-normal text-orange-300">
                     Design &amp; Development Process
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-stone-300">
                     {project.process}
                   </p>
                 </div>
 
                 {project.results && (
-                  <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.04] p-4 md:col-span-2">
-                    <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-emerald-300">
+                  <div className="rounded-md border border-orange-400/20 bg-orange-400/[0.04] p-4 md:col-span-2">
+                    <h3 className="text-xs font-mono tracking-normal text-orange-300">
                       Results &amp; Outcome
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-200">
+                    <p className="mt-2 text-sm leading-relaxed text-stone-200">
                       {project.results}
                     </p>
                   </div>
@@ -289,13 +289,13 @@ const ProjectModal = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/10">
                 <div>
-                  <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5">
+                  <h3 className="text-xs font-mono tracking-normal text-stone-400 mb-2.5">
                     Engineering Concepts Involved
                   </h3>
-                  <ul className="space-y-1.5 text-sm text-slate-300">
+                  <ul className="space-y-1.5 text-sm text-stone-300">
                     {project.concepts?.map((concept) => (
                       <li key={concept} className="flex items-start gap-2">
-                        <span className="text-cyan-400">▪</span>
+                        <span className="text-orange-300">▪</span>
                         <span>{concept}</span>
                       </li>
                     ))}
@@ -303,14 +303,14 @@ const ProjectModal = ({
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-mono uppercase tracking-[0.16em] text-slate-400 mb-2.5">
+                  <h3 className="text-xs font-mono tracking-normal text-stone-400 mb-2.5">
                     Technologies &amp; Tools
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200"
+                        className="rounded border border-orange-400/25 bg-orange-400/10 px-3 py-1 text-xs font-medium text-orange-200"
                       >
                         {tag}
                       </span>
@@ -325,7 +325,7 @@ const ProjectModal = ({
                     href={project.filesUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-5 py-2.5 text-sm font-semibold text-cyan-200 hover:bg-cyan-400 hover:text-slate-950 transition-colors"
+                    className="inline-flex items-center gap-2 rounded-md border border-orange-400/40 bg-orange-400/10 px-5 py-2.5 text-sm font-semibold text-orange-200 hover:bg-orange-400 hover:text-stone-950 transition-colors"
                   >
                     View Files ↗
                   </a>

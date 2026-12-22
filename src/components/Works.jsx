@@ -17,9 +17,9 @@ const FeaturedProjectCard = ({ project, onOpenModal }) => {
           onOpenModal(project);
         }
       }}
-      className="project-card group flex flex-col rounded-2xl overflow-hidden cursor-pointer bg-[#0b1322] border border-white/10 hover:border-cyan-400/50 transition-colors duration-200"
+      className="project-card group flex flex-col rounded-md overflow-hidden cursor-pointer bg-[#20211e] border border-white/10 hover:border-orange-400/50 transition-colors duration-200"
     >
-      <div className="relative w-full h-56 bg-[#070b14] border-b border-white/10 overflow-hidden">
+      <div className="relative w-full h-56 bg-[#171816] border-b border-white/10 overflow-hidden">
         {project.image ? (
           <img
             src={project.image}
@@ -28,8 +28,8 @@ const FeaturedProjectCard = ({ project, onOpenModal }) => {
             className="w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.02]"
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[radial-gradient(circle_at_30%_30%,rgba(34,211,238,0.14),transparent_50%),linear-gradient(135deg,#0d1729,#070b14)]">
-            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-cyan-300">
+          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#20211e]">
+            <span className="text-[11px] font-mono tracking-normal text-orange-300">
               {project.status}
             </span>
             <p className="mt-2 text-base font-semibold text-white/90 max-w-xs">
@@ -41,20 +41,20 @@ const FeaturedProjectCard = ({ project, onOpenModal }) => {
 
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
-          <h3 className="text-lg font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+          <h3 className="text-lg font-bold text-white group-hover:text-orange-200 transition-colors leading-snug">
             {project.name}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300 line-clamp-3">
+          <p className="mt-2 text-sm leading-relaxed text-stone-300 line-clamp-3">
             {project.shortOverview}
           </p>
         </div>
 
         <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-          <span className="text-xs font-mono text-slate-400">
+          <span className="text-xs font-mono text-stone-400">
             {project.status}
           </span>
-          <span className="text-xs font-semibold text-cyan-300 group-hover:translate-x-0.5 transition-transform">
-            View Details →
+          <span className="text-xs font-semibold text-orange-300 group-hover:translate-x-0.5 transition-transform">
+            Details →
           </span>
         </div>
       </div>
@@ -94,19 +94,16 @@ const Works = () => {
       <div>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-300">
-              Selected work
-            </p>
             <h2 className={styles.sectionHeadText}>
-              Engineering projects
+              Selected work
             </h2>
           </div>
 
           <Link
             to="/cad-projects"
-            className="text-sm font-semibold text-cyan-300 hover:text-cyan-200 transition-colors shrink-0"
+            className="text-sm font-semibold text-orange-300 hover:text-orange-200 transition-colors shrink-0"
           >
-            CAD Projects →
+            Browse all CAD projects ↗
           </Link>
         </div>
 
@@ -120,14 +117,6 @@ const Works = () => {
           ))}
         </div>
 
-        <div className="mt-10 flex justify-center sm:justify-start">
-          <Link
-            to="/cad-projects"
-            className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-6 py-3 text-sm font-semibold text-cyan-200 hover:bg-cyan-400 hover:text-slate-950 transition-colors"
-          >
-            View All CAD Projects →
-          </Link>
-        </div>
       </div>
 
       <ProjectModal

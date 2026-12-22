@@ -217,14 +217,14 @@ export const projects = [
   },
   {
     id: "campus-iaq-monitoring",
-    name: "Air Quality Monitoring & Analysis Within the Campus",
+    name: "Monitoring air quality on campus",
     category: "Flagship Engineering",
     featured: true,
     status: "Ongoing",
     image: aqiIndoor,
     gallery: [aqiIndoor, aqiOutdoor],
     shortOverview:
-      "Multidisciplinary campus Indoor Air Quality (IAQ) monitoring and teaching-lab initiative backed by $4,900 ASHRAE funding and $4,000 industry sponsorship.",
+      "I’m working with faculty and the ASHRAE student chapter to place sensors and compare air quality inside and outside campus buildings.",
     objective:
       "Establish a hands-on Indoor Environmental Quality (IEQ) monitoring and analysis setup across campus spaces to measure real-time indoor and outdoor air-quality parameters and evaluate compliance with ASHRAE Standards 62.1 and 55.",
     contribution:
@@ -243,7 +243,7 @@ export const projects = [
   },
   {
     id: "li-ion-lifecycle-testing",
-    name: "Li-Ion Cell Life-Cycle Testing",
+    name: "Testing lithium-ion cells",
     category: "Flagship Engineering",
     featured: true,
     status: "Completed / Academic Research",
@@ -256,7 +256,7 @@ export const projects = [
       cellKeepingBox,
     ],
     shortOverview:
-      "Experimental charge–discharge life-cycle testing of cylindrical Li-ion cells with Excel degradation analysis and ML-based remaining-life prediction.",
+      "I tracked how cylindrical cells lost capacity over repeated charge and discharge cycles, then analysed the data in Excel.",
     objective:
       "Evaluate capacity fade, Ampere-hour (Ah) and Watt-hour (Wh) efficiencies, and degradation behaviour of commercial 18650/21700 Li-ion cells under controlled cycling, and predict remaining cell life.",
     contribution:
@@ -327,14 +327,14 @@ export const projects = [
   },
   {
     id: "hydraulic-claw-machine",
-    name: "Hydraulic Claw Machine",
+    name: "Hydraulic claw",
     category: "Flagship Engineering",
     featured: true,
     status: "Completed",
     image: "/claw.svg",
     gallery: [],
     shortOverview:
-      "Mechanical gripper and articulated arm mechanism designed and fabricated using Pascal's law hydraulic actuation.",
+      "I built a gripper and arm with linked hydraulic cylinders. Pushing one piston moves the claw at the other end.",
     objective:
       "Design and fabricate a functional hydraulic claw mechanism demonstrating fluid power transmission and mechanical advantage.",
     contribution:
@@ -351,14 +351,14 @@ export const projects = [
   },
   {
     id: "solar-cooker",
-    name: "Solar Cooker",
+    name: "Solar cooker",
     category: "Flagship Engineering",
     featured: false,
     status: "Completed",
     image: solarCooker,
     gallery: [solarCooker],
     shortOverview:
-      "Reflective-surface solar thermal cooking box built with mirrors and a steel container to harness solar energy.",
+      "I arranged mirrors inside an insulated box to direct sunlight onto a steel cooking vessel.",
     objective:
       "Design and build a low-cost solar thermal cooking unit capable of concentrating solar radiation and retaining heat.",
     contribution:

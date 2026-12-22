@@ -138,21 +138,17 @@ const Contact = () => {
       )}
 
       <div>
-        <p className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-300">
-          Get In Touch
-        </p>
-        <h2 className={styles.sectionHeadText}>Contact.</h2>
+        <h2 className={styles.sectionHeadText}>Contact</h2>
 
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Contact Form */}
           <motion.div
             variants={slideIn("left", "tween", 0.15, 0.7)}
-            className="lg:col-span-7 bg-[#0b1322] border border-white/10 p-6 sm:p-8 rounded-2xl"
+            className="lg:col-span-7 bg-[#20211e] border border-white/10 p-6 sm:p-8 rounded-md"
           >
-            <h3 className="text-xl font-bold text-white">Send a Message</h3>
-            <p className="mt-1 text-sm text-slate-400">
-              Open to Mechanical Engineering, CAD/Design, and Analysis internship
-              opportunities.
+            <h3 className="text-xl font-bold text-white">Send a message</h3>
+            <p className="mt-1 text-sm text-stone-400">
+              I’m looking for an internship in mechanical design or analysis.
             </p>
 
             <form
@@ -161,7 +157,7 @@ const Contact = () => {
               className="mt-6 flex flex-col gap-5"
             >
               <label className="flex flex-col">
-                <span className="font-medium text-cyan-200 mb-2 text-sm">
+                <span className="font-medium text-orange-200 mb-2 text-sm">
                   Full Name
                 </span>
                 <input
@@ -170,12 +166,12 @@ const Contact = () => {
                   value={form.name}
                   onChange={handleChange}
                   placeholder="Your Name"
-                  className="bg-[#070b14] border border-white/10 focus:border-cyan-400/60 py-3 px-4 placeholder:text-slate-500 text-white rounded-lg outline-none text-sm transition-colors"
+                  className="bg-[#171816] border border-white/10 focus:border-orange-400/60 py-3 px-4 placeholder:text-stone-500 text-white rounded outline-none text-sm transition-colors"
                 />
               </label>
 
               <label className="flex flex-col">
-                <span className="font-medium text-cyan-200 mb-2 text-sm">
+                <span className="font-medium text-orange-200 mb-2 text-sm">
                   Email Address
                 </span>
                 <input
@@ -184,12 +180,12 @@ const Contact = () => {
                   value={form.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
-                  className="bg-[#070b14] border border-white/10 focus:border-cyan-400/60 py-3 px-4 placeholder:text-slate-500 text-white rounded-lg outline-none text-sm transition-colors"
+                  className="bg-[#171816] border border-white/10 focus:border-orange-400/60 py-3 px-4 placeholder:text-stone-500 text-white rounded outline-none text-sm transition-colors"
                 />
               </label>
 
               <label className="flex flex-col">
-                <span className="font-medium text-cyan-200 mb-2 text-sm">
+                <span className="font-medium text-orange-200 mb-2 text-sm">
                   Message
                 </span>
                 <textarea
@@ -198,7 +194,7 @@ const Contact = () => {
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Share internship details, project discussion, or inquiry..."
-                  className="bg-[#070b14] border border-white/10 focus:border-cyan-400/60 py-3 px-4 placeholder:text-slate-500 text-white rounded-lg outline-none text-sm resize-none transition-colors"
+                  className="bg-[#171816] border border-white/10 focus:border-orange-400/60 py-3 px-4 placeholder:text-stone-500 text-white rounded outline-none text-sm resize-none transition-colors"
                 />
               </label>
 
@@ -207,7 +203,7 @@ const Contact = () => {
                 type="submit"
                 disabled={loading}
                 style={magneticStyle}
-                className="w-fit rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-7 py-3 text-sm font-bold text-slate-950 shadow-lg hover:brightness-110 transition-all disabled:opacity-60"
+                className="w-fit rounded-md bg-orange-300 px-7 py-3 text-sm font-bold text-stone-950 shadow-lg hover:brightness-110 transition-all disabled:opacity-60"
               >
                 {loading ? "Sending..." : formKey ? "Send Message" : "Open Email Draft"}
               </button>
@@ -217,7 +213,7 @@ const Contact = () => {
                   role="status"
                   className={`text-sm font-medium ${
                     statusMessage.type !== "error"
-                      ? "text-emerald-300"
+                      ? "text-orange-300"
                       : "text-rose-400"
                   }`}
                 >
@@ -232,33 +228,33 @@ const Contact = () => {
             variants={slideIn("right", "tween", 0.15, 0.7)}
             className="lg:col-span-5 space-y-4"
           >
-            <div className="rounded-2xl border border-cyan-400/20 bg-[#0b1322] p-6 space-y-5">
+            <div className="rounded-md border border-orange-400/20 bg-[#20211e] p-6 space-y-5">
               <div>
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-cyan-300">
+                <p className="text-[11px] font-mono tracking-normal text-orange-300">
                   Direct Contact
                 </p>
                 <h3 className="mt-1 text-xl font-bold text-white">
                   {profile.name}
                 </h3>
-                <p className="text-sm text-slate-400">{profile.title}</p>
+                <p className="text-sm text-stone-400">{profile.title}</p>
               </div>
 
               <div className="space-y-3 pt-2 border-t border-white/10">
                 <div>
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  <p className="text-[10px] font-mono tracking-normal text-stone-400">
                     Email
                   </p>
                   <div className="mt-1 flex items-center justify-between gap-2">
                     <a
                       href={`mailto:${profile.email}`}
-                      className="text-sm font-medium text-cyan-200 hover:text-cyan-100 break-all"
+                      className="text-sm font-medium text-orange-200 hover:text-orange-100 break-all"
                     >
                       {profile.email}
                     </a>
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="shrink-0 rounded border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 hover:text-white"
+                      className="shrink-0 rounded border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:text-white"
                     >
                       {copiedEmail ? "Copied" : "Copy"}
                     </button>
@@ -266,50 +262,50 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  <p className="text-[10px] font-mono tracking-normal text-stone-400">
                     Phone
                   </p>
                   <a
                     href={profile.phoneHref}
-                    className="mt-1 inline-block text-sm font-medium text-cyan-200 hover:text-cyan-100"
+                    className="mt-1 inline-block text-sm font-medium text-orange-200 hover:text-orange-100"
                   >
                     {profile.phone}
                   </a>
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  <p className="text-[10px] font-mono tracking-normal text-stone-400">
                     LinkedIn
                   </p>
                   <a
                     href={profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-block text-sm font-medium text-cyan-200 hover:text-cyan-100 break-all"
+                    className="mt-1 inline-block text-sm font-medium text-orange-200 hover:text-orange-100 break-all"
                   >
                     linkedin.com/in/satvik-gupta-515aa3299 ↗
                   </a>
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  <p className="text-[10px] font-mono tracking-normal text-stone-400">
                     GitHub
                   </p>
                   <a
                     href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-block text-sm font-medium text-cyan-200 hover:text-cyan-100 break-all"
+                    className="mt-1 inline-block text-sm font-medium text-orange-200 hover:text-orange-100 break-all"
                   >
                     github.com/Beta555-code ↗
                   </a>
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  <p className="text-[10px] font-mono tracking-normal text-stone-400">
                     Location
                   </p>
-                  <p className="mt-1 text-sm text-slate-200">
+                  <p className="mt-1 text-sm text-stone-200">
                     {profile.location}
                   </p>
                 </div>
@@ -319,7 +315,7 @@ const Contact = () => {
                 <a
                   href={profile.resumePath}
                   download="Satvik-Gupta-Resume.pdf"
-                  className="inline-flex w-full items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-4 py-3 text-sm font-semibold text-cyan-200 hover:bg-cyan-400 hover:text-slate-950 transition-colors"
+                  className="inline-flex w-full items-center justify-center rounded-md border border-orange-400/35 bg-orange-400/10 px-4 py-3 text-sm font-semibold text-orange-200 hover:bg-orange-400 hover:text-stone-950 transition-colors"
                 >
                   Download Resume (PDF)
                 </a>

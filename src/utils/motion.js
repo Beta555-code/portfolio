@@ -1,16 +1,16 @@
 export const textVariant = (delay) => {
   return {
     hidden: {
-      y: -50,
+      y: 10,
       opacity: 0,
     },
     show: {
       y: 0,
       opacity: 1,
       transition: {
-        type: "spring",
-        duration: 1.25,
-        delay: delay,
+        type: "tween",
+        duration: .32,
+        delay: Math.min(delay || 0, .12),
       },
     },
   };
@@ -19,8 +19,8 @@ export const textVariant = (delay) => {
 export const fadeIn = (direction, type, delay, duration) => {
   return {
     hidden: {
-      x: direction === "left" ? 100 : direction === "right" ? -100 : 0,
-      y: direction === "up" ? 100 : direction === "down" ? -100 : 0,
+      x: direction === "left" ? 12 : direction === "right" ? -12 : 0,
+      y: direction === "up" ? 12 : direction === "down" ? -12 : 0,
       opacity: 0,
     },
     show: {
@@ -29,8 +29,8 @@ export const fadeIn = (direction, type, delay, duration) => {
       opacity: 1,
       transition: {
         type: type,
-        delay: delay,
-        duration: duration,
+        delay: Math.min(delay || 0, .12),
+        duration: Math.min(duration, .4),
         ease: "easeOut",
       },
     },
@@ -40,16 +40,16 @@ export const fadeIn = (direction, type, delay, duration) => {
 export const slideIn = (direction, type, delay, duration) => {
   return {
     hidden: {
-      x: direction === "left" ? "-100%" : direction === "right" ? "100%" : 0,
-      y: direction === "up" ? "100%" : direction === "down" ? "100%" : 0,
+      x: direction === "left" ? "-4%" : direction === "right" ? "4%" : 0,
+      y: direction === "up" ? "4%" : direction === "down" ? "4%" : 0,
     },
     show: {
       x: 0,
       y: 0,
       transition: {
         type: type,
-        delay: delay,
-        duration: duration,
+        delay: Math.min(delay || 0, .12),
+        duration: Math.min(duration, .4),
         ease: "easeOut",
       },
     },

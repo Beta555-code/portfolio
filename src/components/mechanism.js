@@ -50,9 +50,9 @@ export function mount(el,select,failed){
  l.position.set(...pos);scene.add(l)
  }
  light(0xffffff,1.8,3,6,5)
- light(0x22bcff,2,4,-3,-2)
- light(0xa4dfff,1,1,4,-3)
- const steel=0x99aec4,gun=0x202b3a,blue=0x009cca
+ light(0xffa452,2,4,-3,-2)
+ light(0xffe5c1,1,1,4,-3)
+ const steel=0xb7b8b6,gun=0x2d2c29,brass=0xd57d32
  // Concentric lathe marks and radial reflections on the machined end faces.
  function brushed(shader){
  const varying='varying vec3 localPoint; varying float axial;\n'
@@ -72,7 +72,7 @@ export function mount(el,select,failed){
  const r=n*.05,g=new T.Group()
  assembly.add(g);g.position.set(x,y,0)
  function add(geometry,color,z,part=id,roughness=.27){
- const material=new T.MeshStandardMaterial({color,roughness,metalness:.94,envMapIntensity:color===blue?1.2:.56})
+ const material=new T.MeshStandardMaterial({color,roughness,metalness:.94,envMapIntensity:color===brass?1.2:.56})
  if(color===steel)material.onBeforeCompile=brushed
  const m=new T.Mesh(geometry,material)
  m.position.z=z;m.userData.part=part;g.add(m)
@@ -82,11 +82,11 @@ export function mount(el,select,failed){
  add(ring(r*.33,r*.174,.64),gun,0,4)
  for(const side of [-1,1]){
  add(ring(r*.345,r*.205,.095),steel,.29*side,4,.18)
- add(ring(r*.31,r*.23,.04),blue,.36*side,4)
+ add(ring(r*.31,r*.23,.04),brass,.36*side,4)
  add(ring(r*.225,r*.171,.075),steel,.36*side,4,.17)
  if(n===36){
  add(ring(1.57,1.425,.055),gun,.175*side)
- add(ring(1.56,1.532,.025),blue,.218*side)
+ add(ring(1.56,1.532,.025),brass,.218*side)
  add(ring(.76,.595,.06),steel,.18*side)
  const screw=ring(.048,.019,.03)
  for(let i=0;i<8;i++){
@@ -137,7 +137,7 @@ export function mount(el,select,failed){
  if(m===active)return
  if(active)active.material.emissive.setHex(0)
  active=m
- if(m)m.material.emissive.setHex(0x035474)
+ if(m)m.material.emissive.setHex(0x763008)
  select(m?.userData.part||0);draw()
  }
  function move(e){

@@ -1,3 +1,6 @@
+import chamberOpen from "../assets/project/algae-open.png";
+import chamberInterior from "../assets/project/algae-interior.png";
+import chamberClosed from "../assets/project/algae-closed.png";
 import spoon from "../assets/project/cad/spoon.webp";
 import spoonProfile from "../assets/project/cad/spoon-profile.webp";
 import {
@@ -169,6 +172,31 @@ export const projectCategories = [
 ];
 
 export const projects = [
+  {
+    id: "bio-algae-chamber",
+    name: "Bio-algae chamber for CO₂ reduction",
+    category: "Flagship Engineering",
+    featured: true,
+    status: "Prototype in progress",
+    image: chamberOpen,
+    photoStrip: true,
+    gallery: [chamberOpen, chamberInterior, chamberClosed],
+    galleryAlt: [
+      "Open wooden enclosure with two front fans and a lit chamber inside",
+      "Top view of the chamber, tubing, wiring and rear fans",
+      "Closed prototype with two fans mounted in the front panel",
+    ],
+    shortOverview:
+      "I’m building an algae chamber to test whether it can reduce CO₂ concentration in air. Inlet and exhaust fans move air through the enclosure, and a CO₂ sensor tracks changes in concentration.",
+    objective:
+      "Find out whether the algae make a measurable difference to CO₂ levels beyond the effect of ventilation alone.",
+    contribution:
+      "I’m assembling the enclosure and integrating the CO₂ sensor with the inlet and exhaust fans.",
+    process:
+      "The wooden housing surrounds a transparent, illuminated chamber. The removable lid gives me access to the tubing, wiring and fans while I work on the prototype.",
+    concepts: ["Forced ventilation", "Air quality monitoring", "Mechanical prototyping"],
+    tags: ["CO₂ sensor", "Inlet fans", "Exhaust fans", "LED lighting"],
+  },
   {
     id: "spoon",
     name: "Spoon",
@@ -585,6 +613,7 @@ export const projects = [
 
 export const featuredProjects = projects.filter((p) =>
   [
+    "bio-algae-chamber",
     "campus-iaq-monitoring",
     "li-ion-lifecycle-testing",
     "hydraulic-claw-machine",

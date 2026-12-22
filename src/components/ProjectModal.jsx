@@ -136,7 +136,7 @@ const ProjectModal = ({
             <div className="relative w-full h-[320px] sm:h-[440px] bg-[#171816] border-b border-white/10">
               {currentImage ? (
                 <div style={{height: images.length > 1 ? "calc(100% - 64px)" : "100%"}}>
-                  <Inspector key={currentImage} src={currentImage} name={project.name} />
+                  <Inspector key={currentImage} src={currentImage} name={project.galleryAlt?.[safeImageIndex] ?? project.name} />
                 </div>
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#20211e]">
@@ -188,7 +188,7 @@ const ProjectModal = ({
                       >
                         <img
                           src={img}
-                          alt={`Thumbnail ${idx + 1}`}
+                          alt={project.galleryAlt?.[idx] ?? `Thumbnail ${idx + 1}`}
                           className="w-full h-full object-cover"
                         />
                       </button>

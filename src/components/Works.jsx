@@ -17,8 +17,18 @@ const FeaturedProjectCard = ({ project, onOpenModal }) => {
           onOpenModal(project);
         }
       }}
-      className="project-card group flex flex-col rounded-md overflow-hidden cursor-pointer bg-[#20211e] border border-white/10 hover:border-orange-400/50 transition-colors duration-200"
+      className={`project-card group flex flex-col rounded-md overflow-hidden cursor-pointer bg-[#20211e] border border-white/10 hover:border-orange-400/50 transition-colors duration-200 ${project.photoStrip ? "md:col-span-2" : ""}`}
     >
+      {project.photoStrip ? (
+        <div className="grid grid-cols-3 gap-1 sm:gap-2">
+          {project.gallery.map((photo, index) => (
+            <div key={photo} className="overflow-hidden">
+              <img src={photo} alt={project.galleryAlt[index]} loading="lazy"
+                className="w-full aspect-square sm:aspect-[5/4] object-cover" />
+            </div>
+          ))}
+        </div>
+      ) : (
       <div className="relative w-full h-56 bg-[#171816] border-b border-white/10 overflow-hidden">
         {project.image ? (
           <img
@@ -39,12 +49,13 @@ const FeaturedProjectCard = ({ project, onOpenModal }) => {
         )}
       </div>
 
+      )}
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
           <h3 className="text-lg font-bold text-white group-hover:text-orange-200 transition-colors leading-snug">
             {project.name}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-stone-300 line-clamp-3">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-stone-300">
             {project.shortOverview}
           </p>
         </div>

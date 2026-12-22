@@ -2,7 +2,11 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-export async function openModel(host, url, signal, fail, projectId) {
+// Cards copy the rendered frame to their own canvas so the grid uses one WebGL context.
+let cardRenderer;
+let cardCount = 0;
+
+export async function openModel(host, url, signal, fail, projectId, card = false) {
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error("Model unavailable");
   const { scene: model } = await new GLTFLoader().parseAsync(await response.arrayBuffer(), "");
@@ -31,16 +35,34 @@ export async function openModel(host, url, signal, fail, projectId) {
   });
 
   const camera = new THREE.PerspectiveCamera(36, 1, .01, 100);
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  const renderer = (card && cardRenderer) || new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-  const canvas = renderer.domElement;
+  const canvas = card ? document.createElement("canvas") : renderer.domElement;
+  const context = card && canvas.getContext("2d");
+  if (card) {
+    cardRenderer = renderer;
+    cardCount++;
+  }
   host.append(canvas);
-  canvas.addEventListener("webglcontextlost", fail);
+  renderer.domElement.addEventListener("webglcontextlost", fail);
   const controls = new OrbitControls(camera, canvas);
+  if (card) {
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    canvas.style.touchAction = "pan-y";
+  }
   controls.minDistance = .25;
   controls.maxDistance = 18;
-  const draw = () => renderer.render(scene, camera);
+  const draw = () => {
+    if (card && (renderer.domElement.width !== canvas.width || renderer.domElement.height !== canvas.height)) {
+      renderer.setSize(canvas.width, canvas.height, false);
+    }
+    renderer.render(scene, camera);
+    if (card) {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(renderer.domElement, 0, 0);
+    }
+  };
   controls.addEventListener("change", draw);
 
   function resize() {
@@ -48,7 +70,14 @@ export async function openModel(host, url, signal, fail, projectId) {
     if (!w || !h) return;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
+    if (card) {
+      const scale = Math.min(devicePixelRatio, 1.5);
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+    } else {
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+      renderer.setSize(w, h);
+    }
     draw();
   }
   function explode(amount) {
@@ -77,13 +106,16 @@ export async function openModel(host, url, signal, fail, projectId) {
     },
     dispose() {
       observer.disconnect();
-      canvas.removeEventListener("webglcontextlost", fail);
+      renderer.domElement.removeEventListener("webglcontextlost", fail);
       controls.dispose();
       model.traverse(object => {
         object.geometry?.dispose();
         object.material?.dispose();
       });
-      renderer.dispose();
+      if (!card || --cardCount === 0) {
+        renderer.dispose();
+        if (card) cardRenderer = null;
+      }
       canvas.remove();
     },
   };

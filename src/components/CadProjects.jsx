@@ -1,10 +1,64 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { cadProjects } from "../constants";
 import { styles } from "../styles";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import ProjectModal from "./ProjectModal";
+
+function CardModel({ project }) {
+  const host = useRef(null);
+  const start = useRef(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    let viewer;
+    const fallback = () => {
+      if (!signal.aborted) setReady(false);
+    };
+    const observer = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      try {
+        const { openModel } = await import("./cadViewer");
+        if (signal.aborted) return;
+        viewer = await openModel(host.current, project.model, signal, fallback, project.id, true);
+        if (signal.aborted) viewer.dispose();
+        else setReady(true);
+      } catch {
+        fallback();
+      }
+    }, { rootMargin: "160px" });
+    observer.observe(host.current);
+    return () => {
+      observer.disconnect();
+      controller.abort();
+      viewer?.dispose();
+    };
+  }, [project]);
+
+  return (
+    <div
+      className="card-model relative w-full aspect-[4/3] overflow-hidden"
+      onPointerDown={event => { start.current = [event.clientX, event.clientY]; }}
+      onPointerMove={event => {
+        if (!start.current) return;
+        const [x, y] = start.current;
+        if (Math.hypot(event.clientX - x, event.clientY - y) > 5) start.current = null;
+      }}
+      onClick={event => {
+        if (event.detail && !start.current) event.stopPropagation();
+        start.current = null;
+      }}
+    >
+      <div ref={host} className="absolute inset-0" />
+      {!ready && <img src={project.image} alt={project.name} loading="lazy"
+        className="absolute inset-0 w-full h-full object-contain p-4 bg-[#232522]" />}
+    </div>
+  );
+}
 
 const CadProjects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -52,12 +106,12 @@ const CadProjects = () => {
         <div className="mt-6 pb-8 border-b border-white/10">
           <h1 className={styles.sectionHeadText}>CAD projects</h1>
           <p className="mt-2 text-base sm:text-lg text-stone-300">
-            Open a project to turn the model, watch a video or download the CAD files.
+            Drag a model to rotate it. Open a project for a closer look, videos and CAD files.
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-          {cadProjects.map((project, index) => (
+          {cadProjects.map((project) => (
             <div
               key={project.id}
               onClick={() => handleOpenModal(project)}
@@ -72,14 +126,7 @@ const CadProjects = () => {
               }}
               className="project-card group flex flex-col rounded-md overflow-hidden cursor-pointer bg-[#20211e] border border-white/10 hover:border-orange-400/50 transition-colors duration-200"
             >
-              <div className="relative w-full aspect-[4/3] bg-[#171816] border-b border-white/10 overflow-hidden">
-                <span className="plate">FIG. {String(index+1).padStart(2,"0")}</span><img
-                  src={project.image}
-                  alt={project.name}
-                  loading="lazy"
-                  className="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-[1.02]"
-                />
-              </div>
+              <CardModel project={project} />
 
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>

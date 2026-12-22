@@ -104,7 +104,8 @@ section:has(> .hash-span) span[class*="border-orange"]:not([role=dialog] *) {
 .project-card img { transition: transform .35s; }
 .project-card:hover img { transform: scale(1.04); }
 .project-card:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
-.plate { position: absolute; top: 8px; left: 8px; color: #ddd9c9; background: #151614dc; padding: 4px 8px; font: 12px Consolas, monospace; z-index: 1; }
+.card-model canvas { width: 100%; height: 100%; cursor: grab; }
+.card-model canvas:active { cursor: grabbing; }
 [role=dialog] { scrollbar-color: #78746d #191a18; }
 @media (max-width: 960px) {
   .stage { grid-template-columns: 1fr; max-width: 690px; gap: 22px; padding-top: 116px; }

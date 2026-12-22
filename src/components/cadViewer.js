@@ -6,6 +6,23 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 let cardRenderer;
 let cardCount = 0;
 
+// Orient the CAD axes once so orbiting and resetting share the same upright view.
+const upright = -Math.PI / 2;
+const horizontal = [upright, upright, 0, "YXZ"];
+const isometric = [0.8, 0.95, 1.15];
+const gearView = { rotation: horizontal, eye: [0.75, 1.15, 1.1], distance: 3 };
+const views = {
+  "psu-sheet-metal-casing": { rotation: horizontal, eye: [0.6, 0.7, 1.2] },
+  "cotter-joint-assembly": { rotation: horizontal, eye: [0, 0.45, 1] },
+  "knuckle-joint-assembly": { rotation: horizontal, eye: [0, 0.55, 1] },
+  "pcb-enclosure-dfam": { rotation: [upright, 0, 0], eye: [0.6, 0.65, 1] },
+  "helical-gear-assembly": gearView,
+  "spur-gear-train": gearView,
+  "wind-tunnel-assembly": { rotation: horizontal, eye: isometric },
+  "cell-keeping-box": { rotation: [upright, 0, 0], eye: isometric },
+  "sheet-metal-bracket": { rotation: horizontal, eye: isometric },
+};
+
 export async function openModel(host, url, signal, fail, projectId, card = false) {
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error("Model unavailable");
@@ -18,6 +35,8 @@ export async function openModel(host, url, signal, fail, projectId, card = false
   const radius = sphere.radius;
   model.position.copy(sphere.center).negate();
   const group = new THREE.Group();
+  const view = views[projectId];
+  if (view) group.rotation.set(...view.rotation);
   group.add(model);
   group.scale.setScalar(1 / radius);
   scene.add(group, new THREE.HemisphereLight(0xeaf5ff, 0x95b0d4, .68));
@@ -86,7 +105,9 @@ export async function openModel(host, url, signal, fail, projectId, card = false
   }
   function reset() {
     controls.target.set(0, 0, 0);
-    if (projectId === "spoon") {
+    if (view) {
+      camera.position.set(...view.eye).setLength(Math.max(view.distance ?? 3.65, 3.65 / camera.aspect));
+    } else if (projectId === "spoon") {
       camera.position.set(.45, .64, 1).setLength(Math.max(2.12, 3.9 / camera.aspect));
     } else {
       camera.position.set(1.4, .72, 1.25).setLength(4 / Math.min(camera.aspect, 1));

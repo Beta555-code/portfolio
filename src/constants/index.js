@@ -177,9 +177,8 @@ export const projects = [
     name: "Bio-algae chamber for CO₂ reduction",
     category: "Flagship Engineering",
     featured: true,
-    status: "Prototype in progress",
+    status: "Completed",
     image: chamberOpen,
-    photoStrip: true,
     gallery: [chamberOpen, chamberInterior, chamberClosed],
     galleryAlt: [
       "Open wooden enclosure with two front fans and a lit chamber inside",
@@ -187,13 +186,13 @@ export const projects = [
       "Closed prototype with two fans mounted in the front panel",
     ],
     shortOverview:
-      "I’m building an algae chamber to test whether it can reduce CO₂ concentration in air. Inlet and exhaust fans move air through the enclosure, and a CO₂ sensor tracks changes in concentration.",
+      "I built an algae chamber with inlet and exhaust fans and a CO₂ sensor to study how algae affect CO₂ levels in air.",
     objective:
       "Find out whether the algae make a measurable difference to CO₂ levels beyond the effect of ventilation alone.",
     contribution:
-      "I’m assembling the enclosure and integrating the CO₂ sensor with the inlet and exhaust fans.",
+      "I assembled the enclosure, installed the inlet and exhaust fans, and integrated the CO₂ sensor.",
     process:
-      "The wooden housing surrounds a transparent, illuminated chamber. The removable lid gives me access to the tubing, wiring and fans while I work on the prototype.",
+      "I fitted a transparent, illuminated chamber inside a wooden housing and added a removable lid for access to the tubing, wiring and fans.",
     concepts: ["Forced ventilation", "Air quality monitoring", "Mechanical prototyping"],
     tags: ["CO₂ sensor", "Inlet fans", "Exhaust fans", "LED lighting"],
   },
@@ -611,15 +610,13 @@ export const projects = [
   },
 ];
 
-export const featuredProjects = projects.filter((p) =>
-  [
-    "bio-algae-chamber",
-    "campus-iaq-monitoring",
-    "li-ion-lifecycle-testing",
-    "hydraulic-claw-machine",
-    "solar-cooker",
-  ].includes(p.id)
-);
+export const featuredProjects = [
+  "campus-iaq-monitoring",
+  "bio-algae-chamber",
+  "li-ion-lifecycle-testing",
+  "hydraulic-claw-machine",
+  "solar-cooker",
+].map((id) => projects.find((project) => project.id === id));
 
 export const CAD_ONEDRIVE_LINKS = {
   "simple-exhaust-manifold":

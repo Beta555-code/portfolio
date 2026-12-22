@@ -49,14 +49,14 @@ const Navbar = () => {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-6"
+          className="hidden lg:flex items-center"
         >
           {NAV_LINKS.map((link) =>
             link.isRoute ? (
               <Link
                 key={link.title}
                 to={link.href}
-                className={`text-xs font-medium tracking-normal transition-colors ${
+                className={`transition-colors ${
                   location.pathname === link.href
                     ? "text-orange-300"
                     : "text-stone-300 hover:text-orange-300"
@@ -68,7 +68,7 @@ const Navbar = () => {
               <a
                 key={link.title}
                 href={link.href}
-                className="text-xs font-medium tracking-normal text-stone-300 hover:text-orange-300 transition-colors"
+                className="text-stone-300 hover:text-orange-300 transition-colors"
               >
                 {link.title}
               </a>
@@ -104,7 +104,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden border-b border-orange-500/20 bg-[#171816]/95 overflow-hidden"
+            className="mobile-nav lg:hidden border-b border-orange-500/20 bg-[#171816]/95 overflow-hidden"
           >
             <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
               {NAV_LINKS.map((link) =>
@@ -113,7 +113,7 @@ const Navbar = () => {
                     key={link.title}
                     to={link.href}
                     onClick={() => setIsActive(false)}
-                    className="py-1.5 text-sm font-semibold tracking-normal text-orange-200 hover:text-white"
+                    className="py-1.5 text-orange-200 hover:text-white"
                   >
                     {link.title}
                   </Link>
@@ -122,7 +122,7 @@ const Navbar = () => {
                     key={link.title}
                     href={link.href}
                     onClick={() => setIsActive(false)}
-                    className="py-1.5 text-sm font-semibold tracking-normal text-stone-200 hover:text-orange-300"
+                    className="py-1.5 text-stone-200 hover:text-orange-300"
                   >
                     {link.title}
                   </a>

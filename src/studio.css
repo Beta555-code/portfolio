@@ -7,9 +7,13 @@
 html, body { background: #171816; color: var(--paper); }
 ::selection { background: #f1b57d; color: #171816; }
 header { border-bottom: 1px solid var(--line) !important; }
-header nav a, .nav-download { font-size: 14px; font-weight: 500; }
+header nav a, header .nav-download, .mobile-nav a {
+  font: 400 16px/1.4 "Aptos", "Segoe UI Variable Text", system-ui, sans-serif;
+  letter-spacing: .015em;
+}
+header nav { gap: clamp(24px, 2.2vw, 32px); }
 header nav a { text-transform: none; }
-.signature { font: italic bold 35px/.95 var(--book); letter-spacing: -.09em; }
+.signature { color: var(--paper); font: italic bold 35px/.95 var(--book); letter-spacing: -.09em; }
 .signature span, .nav-download, .actions svg { color: var(--brass); }
 .nav-download:hover, .actions a:hover, .base a:hover, figcaption button:hover { color: var(--brass); }
 .nav-download:hover { text-decoration: underline; }

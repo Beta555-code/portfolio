@@ -614,8 +614,8 @@ export const featuredProjects = [
   "campus-iaq-monitoring",
   "bio-algae-chamber",
   "li-ion-lifecycle-testing",
-  "hydraulic-claw-machine",
   "solar-cooker",
+  "hydraulic-claw-machine",
 ].map((id) => projects.find((project) => project.id === id));
 
 export const CAD_ONEDRIVE_LINKS = {

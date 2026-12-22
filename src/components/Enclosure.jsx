@@ -35,12 +35,12 @@ export default function Enclosure() {
           ))}
         </div>
       </div>
-      <p>I 3D-printed this PCB enclosure during my internship at FountLab. Both photos show the third prototype I made.</p>
+      <p>I 3D-printed this PCB enclosure during my internship at FountLab.</p>
       <div className="prototype-pair">
         <a href={view.photo} target="_blank" rel="noreferrer">
-          <span>My third print · Photo ↗</span>
+          <span>My 3-D printed prototype</span>
           <img className="prototype-frame" src={view.photo} loading="lazy"
-            alt={view.label + " of my third 3D-printed PCB enclosure prototype"} />
+            alt={view.label + " of my 3D-printed PCB enclosure prototype"} />
         </a>
         <div>
           <span>Interactive 3D model</span>

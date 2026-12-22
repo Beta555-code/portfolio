@@ -14,7 +14,7 @@ export default function ModelPreview({ project, onFallback }) {
     const fail = () => { if (active) setState("failed"); };
     import("./cadViewer").then(async ({ openModel }) => {
       if (!active) return;
-      const model = await openModel(host.current, project.model, controller.signal, fail);
+      const model = await openModel(host.current, project.model, controller.signal, fail, project.id);
       if (!active) return model.dispose();
       viewer.current = model;
       setParts(model.parts);
@@ -26,7 +26,7 @@ export default function ModelPreview({ project, onFallback }) {
       viewer.current?.dispose();
       viewer.current = null;
     };
-  }, [project.model]);
+  }, [project.model, project.id]);
 
   return (
     <div className="cad-stage">

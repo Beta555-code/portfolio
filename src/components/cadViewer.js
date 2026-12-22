@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-export async function openModel(host, url, signal, fail) {
+export async function openModel(host, url, signal, fail, projectId) {
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error("Model unavailable");
   const { scene: model } = await new GLTFLoader().parseAsync(await response.arrayBuffer(), "");
@@ -57,7 +57,11 @@ export async function openModel(host, url, signal, fail) {
   }
   function reset() {
     controls.target.set(0, 0, 0);
-    camera.position.set(1.4, .72, 1.25).setLength(4 / Math.min(camera.aspect, 1));
+    if (projectId === "spoon") {
+      camera.position.set(.45, .64, 1).setLength(Math.max(2.12, 3.9 / camera.aspect));
+    } else {
+      camera.position.set(1.4, .72, 1.25).setLength(4 / Math.min(camera.aspect, 1));
+    }
     controls.update();
     explode(0);
   }

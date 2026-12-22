@@ -186,7 +186,7 @@ export const projects = [
     process:
       "I used surface modelling to control the curvature of the bowl and the changing profile along the handle.",
     concepts: ["Surface Modelling", "Curvature", "Profile Transitions"],
-    results: "Completed spoon model shown in perspective and side views.",
+    results: "Rotate the completed spoon to inspect the depth of the bowl and the curve of the handle.",
     tags: ["SolidWorks", "Surface Modelling"],
   },
   {
@@ -641,7 +641,7 @@ export const cadProjects = CAD_DISPLAY_ORDER.map(({ id, title }) => {
     name: title,
     filesUrl: CAD_ONEDRIVE_LINKS[id],
     video: `/cad/${id}.mp4`,
-    model: id === "spoon" ? null : `/cad/${id}.glb`,
+    model: `/cad/${id}.glb`,
   };
 });
 

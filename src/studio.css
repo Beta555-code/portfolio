@@ -82,3 +82,18 @@ figcaption button[aria-pressed=true]{color:var(--ice);background:#53deff25}
  figcaption button{padding:8px}
  .demo figcaption div{width:40vw}
 }
+.cad-switch{display:flex;gap:5px;flex-wrap:wrap;padding:16px 62px 16px 16px;background:#090f17}
+.cad-switch button{font-size:13px;padding:9px 13px;border-radius:7px;color:#b9cada;border:1px solid #263549}
+.cad-switch button[aria-pressed=true]{background:#55d6ff;color:#08131b;font-weight:600}
+.cad-switch button:hover{border-color:#55d6ff}
+.cad-stage,.cad-video{width:100%;height:clamp(310px,55vh,510px);background:radial-gradient(#1d3346,#080e16);object-fit:contain}
+.cad-stage{position:relative;display:grid;place-items:center;overflow:hidden}
+.cad-surface{position:absolute;inset:0;touch-action:none}
+.cad-stage>button,.cad-stage>span{position:relative}
+.cad-stage .cad-help{position:absolute;top:12px;text-align:center;pointer-events:none;font-size:12px;color:#c4d9ea;padding:0 8px}
+.cad-stage label{display:flex;align-items:center;gap:6px;font-size:12px;padding-left:6px}
+.cad-stage input{width:clamp(52px,14vw,126px);accent-color:#55d6ff}
+@media(max-width:500px){
+ .cad-stage .tools button{padding:8px}
+ .cad-switch button{padding:8px;font-size:12px}
+}

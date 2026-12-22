@@ -52,7 +52,7 @@ const CadProjects = () => {
         <div className="mt-6 pb-8 border-b border-white/10">
           <h1 className={styles.sectionHeadText}>CAD Projects</h1>
           <p className="mt-2 text-base sm:text-lg text-slate-300">
-            {cadProjects.length} designs · Inspect each render or open the original CAD files.
+            {cadProjects.length} designs · Watch the videos, rotate the models or open the original files.
           </p>
         </div>
 
@@ -90,7 +90,7 @@ const CadProjects = () => {
                     {project.shortOverview}
                   </p>
                   <p className="mt-2 text-xs font-mono text-slate-400">
-                    {project.tags.slice(0, 2).join(" · ")}
+                    {project.model ? "Interactive 3D · " : ""}Video · {project.tags.slice(0, 2).join(" · ")}
                   </p>
                 </div>
 

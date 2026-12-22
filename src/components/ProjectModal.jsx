@@ -1,4 +1,5 @@
 import Drive from "./Drive";
+import ModelPreview from "./ModelPreview";
 import Inspector from "./Inspector";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -19,7 +20,9 @@ const ProjectModal = ({
   onNavigate,
   previewReady = false,
 }) => {
-  const [demo, setDemo] = useState(false);
+  const [selection, setSelection] = useState(null);
+  const view = selection?.id === project?.id ? selection?.view : "Render";
+  const choose = view => setSelection({ id: project.id, view });
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const projectKey = project?.id ?? project?.name ?? "";
   const images = useMemo(() => getProjectImages(project), [project]);
@@ -27,7 +30,7 @@ const ProjectModal = ({
     images.length > 0 ? Math.min(currentImageIndex, images.length - 1) : 0;
 
   useEffect(() => {
-    setDemo(false);
+    setSelection(null);
     setCurrentImageIndex(0);
   }, [projectKey]);
 
@@ -52,6 +55,7 @@ const ProjectModal = ({
         onClose();
         return;
       }
+      if (e.target.matches?.("video, input")) return;
       if (e.key === "ArrowLeft" && currentIndex > 0) {
         navigateToProject(currentIndex - 1);
       } else if (e.key === "ArrowRight" && currentIndex < projects.length - 1) {
@@ -114,7 +118,21 @@ const ProjectModal = ({
             </button>
 
             {/* Gallery / Visual */}
-            {demo && project.id === "spur-gear-train" ? <div className="demo"><Drive /></div> : (
+            {project.video && <div className="cad-switch" role="group" aria-label="Preview type">
+              {["Render", "Video", ...(project.model ? ["3D model"] : []),
+                ...(project.id === "spur-gear-train" ? ["Gear demo"] : [])].map(option =>
+                <button key={option} aria-pressed={view === option} onClick={() => choose(option)}>
+                  {option}
+                </button>
+              )}
+            </div>}
+            {view === "Video" && project.video ? (
+              <video className="cad-video" src={project.video} controls autoPlay muted playsInline loop
+                aria-label={project.name + " CAD video"} poster={project.image}
+                onError={() => choose("Render")} />
+            ) : view === "3D model" && project.model ? (
+              <ModelPreview project={project} onFallback={() => choose("Render")} />
+            ) : view === "Gear demo" ? <div className="demo"><Drive /></div> : (
             <div className="relative w-full h-[320px] sm:h-[440px] bg-[#070b14] border-b border-white/10">
               {currentImage ? (
                 <div style={{height: images.length > 1 ? "calc(100% - 64px)" : "100%"}}>
@@ -179,11 +197,6 @@ const ProjectModal = ({
                 </>
               )}
             </div>)}
-            {project.id === "spur-gear-train" && (
-              <button className="block mx-auto my-3 text-cyan-300" onClick={() => setDemo(!demo)}>
-                {demo ? "Return to original CAD render" : "Explore a 3D spur gear demonstration"}
-              </button>
-            )}
 
             {/* Content */}
             <div className="p-6 sm:p-8 space-y-6">

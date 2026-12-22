@@ -640,6 +640,8 @@ export const cadProjects = CAD_DISPLAY_ORDER.map(({ id, title }) => {
     ...base,
     name: title,
     filesUrl: CAD_ONEDRIVE_LINKS[id],
+    video: `/cad/${id}.mp4`,
+    model: id === "spoon" ? null : `/cad/${id}.glb`,
   };
 });
 

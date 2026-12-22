@@ -27,8 +27,8 @@ const HomePage = () => (
   >
     <Navbar />
     <Hero />
-    <Works />
     <About />
+    <Works />
     <SkillKeyboard />
     <Experience />
     <Education />

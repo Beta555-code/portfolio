@@ -18,11 +18,11 @@ const Footer = () => {
           <a href="/#about" className="hover:text-orange-300 transition-colors">
             About
           </a>
-          <a href="/#skills" className="hover:text-orange-300 transition-colors">
-            Skills
-          </a>
           <a href="/#projects" className="hover:text-orange-300 transition-colors">
             Projects
+          </a>
+          <a href="/#skills" className="hover:text-orange-300 transition-colors">
+            Skills
           </a>
           <a href="/#experience" className="hover:text-orange-300 transition-colors">
             Experience

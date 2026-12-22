@@ -5,8 +5,8 @@ import { Link, useLocation } from "react-router-dom";
 import { profile } from "../constants";
 
 const NAV_LINKS = [
-  { title: "Projects", href: "/#projects" },
   { title: "About", href: "/#about" },
+  { title: "Projects", href: "/#projects" },
   { title: "Skills", href: "/#skills" },
   { title: "CAD projects", href: "/cad-projects", isRoute: true },
   { title: "Experience", href: "/#experience" },

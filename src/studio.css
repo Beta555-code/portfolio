@@ -8,7 +8,7 @@ html, body { background: #171816; color: var(--paper); }
 ::selection { background: #f1b57d; color: #171816; }
 header { border-bottom: 1px solid var(--line) !important; }
 header nav a, header .nav-download, .mobile-nav a {
-  font: 400 18px/1.4 "Aptos", "Segoe UI Variable Text", system-ui, sans-serif;
+  font: 400 17px/1.4 "Aptos", "Segoe UI Variable Text", system-ui, sans-serif;
   letter-spacing: .025em;
 }
 header nav { gap: clamp(30px, 2.8vw, 42px); }

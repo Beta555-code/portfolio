@@ -12,7 +12,7 @@ export default function Drive(){
  const root=useRef(), scene=useRef()
  const [part,select]=useState(0),[ready,setReady]=useState(false)
  const [exploded,explode]=useState(false)
- const [paused,pause]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
+ const [paused,pause]=useState(false)
  useEffect(()=>{
  let disposed=false
  import('./mechanism').then(({mount})=>{

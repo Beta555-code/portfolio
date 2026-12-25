@@ -37,7 +37,7 @@ const Footer = () => {
 
         <div className="flex flex-wrap items-center gap-4 text-xs">
           <a
-            href={`mailto:${profile.email}`}
+            href="/#contact"
             className="text-stone-300 hover:text-orange-300 transition-colors"
           >
             {profile.email}

@@ -8,7 +8,9 @@ import { styles } from "../styles";
 import { slideIn } from "../utils/motion";
 import Toast from "./ui/toast";
 
-const formKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+// Public Web3Forms submission key. Hosting can override the destination.
+const formKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() ||
+  "69f0aff0-0e65-4cfd-bbac-7e825400268f";
 
 const Contact = () => {
   const formRef = useRef();
@@ -69,12 +71,7 @@ const Contact = () => {
       return;
     }
 
-    if (!formKey) {
-      const body = encodeURIComponent(message + "\n\n" + name + "\n" + email);
-      window.location.href = "mailto:" + profile.email + "?subject=Portfolio%20inquiry&body=" + body;
-      setStatusMessage({ type: "info", text: "Send the draft in your email app, or email " + profile.email + " directly." });
-      return;
-    }
+    if (e.currentTarget.elements.botcheck.checked) return;
     setLoading(true);
     setStatusMessage(null);
 
@@ -88,6 +85,8 @@ const Contact = () => {
         },
         body: JSON.stringify({
           access_key: formKey,
+          subject: "New message from Satvik Gupta’s portfolio",
+          replyto: email,
           name,
           email,
           message,
@@ -115,7 +114,7 @@ const Contact = () => {
       play("error");
       setStatusMessage({
         type: "error",
-        text: "Could not send. Try again or use the email link below.",
+        text: "Could not send. Please try again or copy my email address under Direct Contact.",
       });
       setToast({
         open: true,
@@ -154,8 +153,10 @@ const Contact = () => {
             <form
               ref={formRef}
               onSubmit={handleSubmit}
+              method="post"
               className="mt-6 flex flex-col gap-5"
             >
+              <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
               <label className="flex flex-col">
                 <span className="font-medium text-orange-200 mb-2 text-sm">
                   Full Name
@@ -205,7 +206,7 @@ const Contact = () => {
                 style={magneticStyle}
                 className="w-fit rounded-md bg-orange-300 px-7 py-3 text-sm font-bold text-stone-950 shadow-lg hover:brightness-110 transition-all disabled:opacity-60"
               >
-                {loading ? "Sending..." : formKey ? "Send Message" : "Open Email Draft"}
+                {loading ? "Sending..." : "Send Message"}
               </button>
 
               {statusMessage && (
@@ -245,12 +246,9 @@ const Contact = () => {
                     Email
                   </p>
                   <div className="mt-1 flex items-center justify-between gap-2">
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="text-sm font-medium text-orange-200 hover:text-orange-100 break-all"
-                    >
+                    <span className="text-sm font-medium text-orange-200 break-all">
                       {profile.email}
-                    </a>
+                    </span>
                     <button
                       type="button"
                       onClick={handleCopyEmail}

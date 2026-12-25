@@ -25,7 +25,7 @@ export default function Hero() {
           <div>
             <a aria-label="GitHub" href={profile.github}><FiGithub /></a>
             <a aria-label="LinkedIn" href={profile.linkedin}><FiLinkedin /></a>
-            <a aria-label="Email" href={'mailto:' + profile.email}><FiMail /></a>
+            <a aria-label="Send a message" href="#contact"><FiMail /></a>
           </div>
         </div>
       </div>

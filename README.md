@@ -32,4 +32,4 @@ npm run preview
 
 ## Contact form configuration
 
-Set `VITE_WEB3FORMS_ACCESS_KEY` in the hosting project’s build environment and rebuild. For development use an ignored `.env.local`. This value is visible to visitors in the browser bundle. Use only a Web3Forms public submission key. Without it, the form prepares an email draft for the visitor to send.
+The contact form posts directly to Web3Forms using the public submission key in Contact.jsx. Messages go to the inbox linked to that key. To override it, set `VITE_WEB3FORMS_ACCESS_KEY` in the build environment or an ignored `.env.local` and rebuild. Only use a public submission key here.

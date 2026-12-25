@@ -66,7 +66,8 @@ header nav a { text-transform: none; }
   place-items: center;
 }
 .viewport, .backup { position: absolute; inset: 0 0 8%; width: 100%; height: 92%; object-fit: contain; }
-.viewport canvas { cursor: grab; touch-action: pan-y; filter: drop-shadow(5px 20px 18px #0008); }
+.viewport canvas, .drive .backup { filter: drop-shadow(5px 20px 18px #0008); }
+.viewport canvas { cursor: grab; touch-action: pan-y; }
 .viewport canvas:active { cursor: grabbing; }
 figcaption { position: absolute; bottom: 0; gap: 3px; }
 figcaption b { font: italic 18px var(--book); }

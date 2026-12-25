@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {FiRotateCcw, FiPlay, FiPause, FiLayers} from 'react-icons/fi'
-import {spurGears} from '../assets'
+import gearPoster from '../assets/gear-poster.webp'
 const labels=[
  ['Spur gear assembly','Drag to rotate or select a part'],
  ['36T · Output gear','The larger wheel turns at half the input speed.'],
@@ -17,16 +17,17 @@ export default function Drive(){
  let disposed=false
  import('./mechanism').then(({mount})=>{
  if(disposed)return
- scene.current=mount(root.current,select,()=>setReady(false))
- setReady(true)
- }).catch(()=>setReady(false))
+ scene.current=mount(root.current,select,()=>setReady(false),()=>{
+ if(!disposed)setReady(true)
+ })
+ }).catch(()=>{if(!disposed)setReady(false)})
  return ()=>{disposed=true;scene.current?.dispose()}
  },[])
  useEffect(()=>{scene.current?.pause(paused)},[paused,ready])
  return <figure className="drive">
 
- {!ready&&<img className="backup" src={spurGears} alt="Spur gear CAD assembly"/>}
- <div className="viewport" ref={root} aria-label="Interactive spur gear train"/>
+ {!ready&&<img className="backup" src={gearPoster} alt="Spur gear assembly"/>}
+ <div className="viewport" style={{visibility:ready?'visible':'hidden'}} ref={root} aria-label="Interactive spur gear train"/>
  {ready&&<figcaption>
  <div><b>{labels[part][0]}</b><small>{labels[part][1]}</small></div>
  <button aria-label={paused?'Play rotation':'Pause rotation'} onClick={()=>pause(!paused)}>{paused?<FiPlay/>:<FiPause/>}</button>

@@ -27,7 +27,7 @@ function ring(outer,inner,depth,teeth=0,holes=0){
  return geometry.translate(0,0,-depth/2)
 }
 
-export function mount(el,select,failed){
+export function mount(el,select,failed,onFirstFrame){
  const canvas=document.createElement('canvas')
  const context=canvas.getContext('webgl2',{antialias:true,alpha:true})
  if(!context)throw Error('WebGL unavailable')
@@ -126,11 +126,14 @@ export function mount(el,select,failed){
  function resume(){if(!frame&&visible&&!paused&&!document.hidden)frame=requestAnimationFrame(tick)}
  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume()})
  observer.observe(el)
+ let rendered=false
  const resize=new ResizeObserver(()=>{
+ if(!el.clientWidth||!el.clientHeight)return
  const ratio=el.clientWidth/el.clientHeight
  const h=Math.max(2.95,3.19/ratio)
  Object.assign(camera,{left:-h*ratio,right:h*ratio,top:h,bottom:-h})
  camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight);draw()
+ if(!rendered){rendered=true;onFirstFrame()}
  })
  resize.observe(el)
  function highlight(m){
